@@ -1304,6 +1304,7 @@ O sistema deve exibir uma mensagem personalizada de boas-vindas na tela inicial.
 - RF24 menciona um “perfil nutricional”, mas “Perfil nutricional” não foi definido.
 - Existem “atividades públicas”, mas não existe requisito para torná-las públicas ou privadas (eu posso não querer que vejam minhas atividades).
 - A RF3 e a RF74 são praticamente idênticas.
+- não tem gerenciamento de amigos
 
 # Não Funcionais
 
