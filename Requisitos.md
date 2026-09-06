@@ -1,8 +1,6 @@
-# Requisitos
+# Funcionais
 
-## Funcionais
-
-### RF1 - Criar uma conta
+## RF1 - Criar uma conta
 
 O sistema deve permitir que o usuario crie uma conta.
 
@@ -16,7 +14,7 @@ O sistema deve permitir que o usuario crie uma conta.
 
 > Este requisito e interessante para o aprendizado porque aborda a criacao de formularios validados em React Native, alem de introduzir conceitos de autenticacao basica e armazenamento de credenciais de forma segura.
 
-### RF2 - Login por biometria
+## RF2 - Login por biometria
 
 O aplicativo deve oferecer a opcao de login com biometria.
 
@@ -26,7 +24,7 @@ O aplicativo deve oferecer a opcao de login com biometria.
 > Este requisito ensina como integrar sensores de seguranca do hardware ao aplicativo, explorando as permissoes e os fluxos de autenticacao nativos em um contexto hibrido.
 
 
-### RF3 - Exibir tela inicial
+## RF3 - Exibir tela inicial
 
 Apos o login, o usuario deve ser redirecionado para uma tela inicial que exibe um resumo das suas metricas diarias.
 
@@ -44,7 +42,7 @@ Apos o login, o usuario deve ser redirecionado para uma tela inicial que exibe u
 
 > Este requisito e importante para aprender sobre comunicacao entre o cliente React Native e o backend, utilizando fetch ou axios para consumir uma API REST.
 
-### RF4 - Registrar consumo de água
+## RF4 - Registrar consumo de água
 
 O aplicativo deve permitir que o usuario registre manualmente a quantidade de agua consumida ao longo do dia.
 
@@ -63,7 +61,7 @@ refletir as mudanças em tempo real na interface.
 
 > Este requisito aborda a manipulacao de entrada do usuario e a atualizacao do estado global da aplicacao, utilizando Context API ou Redux para refletir as mudancas em tempo real na interface.
 
-### RF5 - Progresso diário de consumo de água
+## RF5 - Progresso diário de consumo de água
 
 O sistema deve calcular e exibir o progresso diario de consumo de agua com base em uma meta definida pelo usuario.
 
@@ -77,7 +75,7 @@ O sistema deve calcular e exibir o progresso diario de consumo de agua com base 
 
 > Este requisito ensina a criar componentes de interface reativos e a aplicar logica de calculo de percentuais no frontend, alem de praticar a renderizacao condicional.
 
-### RF6 - Cadastrar refeições diárias
+## RF6 - Cadastrar refeições diárias
 
 O sistema deve permitir que o usuário registre suas refeições diárias.
 
@@ -97,7 +95,7 @@ O sistema deve permitir que o usuário registre suas refeições diárias.
 
 > Este requisito e util para aprender sobre persistencia de dados no dispositivo, utilizando bibliotecas como react-native-sqlite-storage, que e gratuita e possui documentacao ampla na comunidade.
 
-### RF7 - Sincronizar refeições com o servidor
+## RF7 - Sincronizar refeições com o servidor
 
 O sistema deve sincronizar os dados de refeicoes cadastrados offline com o servidor Node.js sempre que houver conexao com a internet.
 
@@ -107,7 +105,7 @@ O sistema deve sincronizar os dados de refeicoes cadastrados offline com o servi
 
 > Este requisito ensina conceitos de sincronizacao de dados em aplicativos moveis, lidando com estados de conectividade e estrategias de retry para requisicoes falhas.
 
-### RF8 - Calculadora de IMC
+## RF8 - Calculadora de IMC
 
 O aplicativo deve fornecer uma calculadora de indice de massa corporal (IMC) que recebe peso e altura do usuario.
 
@@ -123,7 +121,7 @@ O aplicativo deve fornecer uma calculadora de indice de massa corporal (IMC) que
 
 > Este requisito aborda a implementacao de formulas matematicas e a criacao de telas modais para exibicao de resultados, sendo um otimo exercicio de logica de programacao.
 
-### RF9 - Definir metas pessoais
+## RF9 - Definir metas pessoais
 
 O sistema deve permitir que o usuario defina metas pessoais de peso, passos diarios e calorias diarias.
 
@@ -138,7 +136,7 @@ O sistema deve permitir que o usuario defina metas pessoais de peso, passos diar
 
 > Este requisito introduz o conceito de preferencias do usuario e a necessidade de enviar dados estruturados para o backend, praticando a serializacao de objetos em JSON.
 
-### RF10 - Exibir gráfico de evolução do peso
+## RF10 - Exibir gráfico de evolução do peso
 
 O aplicativo deve exibir um grafico de linhas semanal que mostre a evolucao do peso do usuario.
 
@@ -148,7 +146,7 @@ O aplicativo deve exibir um grafico de linhas semanal que mostre a evolucao do p
 
 > Este requisito ensina a criar visualizacoes de dados interativas em React Native, manipulando dados historicos e escalas de eixos para representacao grafica.
 
-### RF11 - Exibir notificações push locais
+## RF11 - Exibir notificações push locais
 
 O sistema deve notificar o usuario por meio de notificacoes push locais em horários pre-definidos.
 
@@ -162,7 +160,7 @@ O sistema deve notificar o usuario por meio de notificacoes push locais em horá
 
 > Este requisito e fundamental para aprender sobre o agendamento de tarefas e a utilizacao de notificacoes como ferramenta de engajamento do usuario, explorando as permissoes de sistema.
 
-### RF12 - Registrar atividades físicas
+## RF12 - Registrar atividades físicas
 
 O aplicativo deve permitir que o usuário registre suas atividades físicas.
 
@@ -183,7 +181,7 @@ O aplicativo deve permitir que o usuário registre suas atividades físicas.
 
 > Este requisito envolve lógica de cálculo baseada em fórmulas metabólicas e a criação de formulários dinâmicos, sendo um bom exercício de modelagem de dados.
 
-### RF13 - Rastrear atividade por GPS
+## RF13 - Rastrear atividade por GPS
 
 O sistema deve utilizar o GPS do dispositivo para rastrear a rota e a distância percorrida durante atividades ao ar livre.
 
@@ -199,7 +197,7 @@ O sistema deve utilizar o GPS do dispositivo para rastrear a rota e a distância
 
 > Este requisito explora a captura de dados de localização em tempo real, o gerenciamento de permissões de localização e a atualização contínua da interface durante a atividade.
 
-### RF14 - Exibir rota da atividade no mapa
+## RF14 - Exibir rota da atividade no mapa
 
 O aplicativo deve exibir em um mapa a rota percorrida durante uma atividade física.
 
@@ -215,7 +213,7 @@ O aplicativo deve exibir em um mapa a rota percorrida durante uma atividade fís
 
 > Este requisito ensina a integrar mapas de código aberto em React Native e a manipular coordenadas geográficas para desenhar rotas.
 
-### RF15 - Pausar e retomar atividade física
+## RF15 - Pausar e retomar atividade física
 
 O sistema deve permitir que o usuário pause e retome o registro de uma atividade física.
 
@@ -227,7 +225,7 @@ O sistema deve permitir que o usuário pause e retome o registro de uma atividad
 
 > Este requisito aborda o gerenciamento de estado de temporizadores e a persistência de dados durante ciclos de vida de componentes.
 
-### RF16 - Exibir histórico de atividades físicas
+## RF16 - Exibir histórico de atividades físicas
 
 O aplicativo deve oferecer um histórico completo das atividades físicas registradas pelo usuário.
 
@@ -250,7 +248,7 @@ O aplicativo deve oferecer um histórico completo das atividades físicas regist
 
 > Este requisito ensina a implementar filtros e ordenações em listas de dados, utilizando funções de array e renderização otimizada.
 
-### RF17 - Exibir estatísticas de atividades
+## RF17 - Exibir estatísticas de atividades
 
 O sistema deve calcular e exibir os totais de atividades realizadas pelo usuário.
 
@@ -270,7 +268,7 @@ O sistema deve calcular e exibir os totais de atividades realizadas pelo usuári
 
 > Este requisito envolve operações de agregação de dados e a apresentação de resumos numéricos, praticando a manipulação de conjuntos de dados maiores.
 
-### RF18 - Escanear código de barras de alimentos
+## RF18 - Escanear código de barras de alimentos
 
 O aplicativo deve permitir que o usuário escaneie o código de barras de alimentos utilizando a câmera do dispositivo.
 
@@ -287,7 +285,7 @@ O aplicativo deve permitir que o usuário escaneie o código de barras de alimen
 
 > Este requisito ensina a capturar imagens, processar códigos de barras e realizar requisições assíncronas a APIs externas.
 
-### RF19 - Exibir informações nutricionais do alimento
+## RF19 - Exibir informações nutricionais do alimento
 
 O sistema deve exibir as informações nutricionais do alimento escaneado.
 
@@ -304,7 +302,7 @@ O sistema deve exibir as informações nutricionais do alimento escaneado.
 
 > Este requisito ensina a integração entre a captura de dados pela câmera e a atualização do estado da aplicação.
 
-### RF20 - Pesquisar alimentos por nome
+## RF20 - Pesquisar alimentos por nome
 
 O aplicativo deve permitir que o usuário pesquise alimentos pelo nome.
 
@@ -325,7 +323,7 @@ O aplicativo deve permitir que o usuário pesquise alimentos pelo nome.
 
 > Este requisito aborda a implementação de pesquisas assíncronas e a otimização de requisições.
 
-### RF21 - Registrar consumo calórico diário
+## RF21 - Registrar consumo calórico diário
 
 O sistema deve registrar o consumo calórico diário com base nos alimentos adicionados pelo usuário.
 
@@ -338,7 +336,7 @@ O sistema deve registrar o consumo calórico diário com base nos alimentos adic
 
 > Este requisito permite praticar a atualização de estado baseada em múltiplas entradas.
 
-### RF22 - Adicionar receitas próprias
+## RF22 - Adicionar receitas próprias
 
 O aplicativo deve permitir que o usuário cadastre suas próprias receitas.
 
@@ -355,7 +353,7 @@ O aplicativo deve permitir que o usuário cadastre suas próprias receitas.
 
 > Este requisito ensina a criar formulários complexos com múltiplos campos e enviar dados estruturados para o backend.
 
-### RF23 - Compartilhar receitas
+## RF23 - Compartilhar receitas
 
 O sistema deve permitir que o usuário compartilhe suas receitas com outros usuários.
 
@@ -370,7 +368,7 @@ O sistema deve permitir que o usuário compartilhe suas receitas com outros usu�
 
 > Este requisito aborda a geração de links dinâmicos e a lógica de compartilhamento entre dispositivos.
 
-### RF24 - Recomendar receitas
+## RF24 - Recomendar receitas
 
 O aplicativo deve exibir receitas recomendadas com base no perfil nutricional do usuário.
 
@@ -382,7 +380,7 @@ O aplicativo deve exibir receitas recomendadas com base no perfil nutricional do
 
 > Este requisito ensina a implementar sistemas simples de recomendação baseados em regras.
 
-### RF25 - Avaliar receitas
+## RF25 - Avaliar receitas
 
 O sistema deve permitir que o usuário avalie receitas experimentadas.
 
@@ -397,7 +395,7 @@ O sistema deve permitir que o usuário avalie receitas experimentadas.
 
 > Este requisito aborda a criação de componentes de avaliação e a gestão de dados relacionados entre usuários e receitas.
 
-### RF26 - Utilizar modo escuro
+## RF26 - Utilizar modo escuro
 
 O aplicativo deve oferecer um modo escuro que seja ativado automaticamente conforme as configurações do sistema Android.
 
@@ -407,7 +405,7 @@ O aplicativo deve oferecer um modo escuro que seja ativado automaticamente confo
 
 > Este requisito ensina a adaptar a interface ao tema do sistema e a utilizar estilização condicional.
 
-### RF27 - Exportar dados de saúde em CSV
+## RF27 - Exportar dados de saúde em CSV
 
 O sistema deve permitir que o usuário exporte seus dados de saúde em formato CSV.
 
@@ -428,7 +426,7 @@ O sistema deve permitir que o usuário exporte seus dados de saúde em formato C
 
 > Este requisito envolve a geração de arquivos no dispositivo e a serialização de dados tabulares.
 
-### RF28 - Autenticar utilizando JWT
+## RF28 - Autenticar utilizando JWT
 
 O aplicativo deve implementar autenticação utilizando tokens JWT.
 
@@ -440,7 +438,7 @@ O aplicativo deve implementar autenticação utilizando tokens JWT.
 
 > Este requisito é fundamental para aprender sobre segurança em APIs, armazenamento seguro de tokens e gerenciamento de sessões.
 
-### RF29 - Renovar token JWT automaticamente
+## RF29 - Renovar token JWT automaticamente
 
 O sistema deve renovar automaticamente o token JWT antes de sua expiração.
 
@@ -452,7 +450,7 @@ O sistema deve renovar automaticamente o token JWT antes de sua expiração.
 
 > Este requisito ensina fluxos avançados de autenticação e o tratamento de requisições concorrentes.
 
-### RF30 - Visualizar e editar perfil
+## RF30 - Visualizar e editar perfil
 
 O aplicativo deve permitir que o usuário visualize e edite seu perfil.
 
@@ -471,7 +469,7 @@ O aplicativo deve permitir que o usuário visualize e edite seu perfil.
 
 > Este requisito aborda a criação de telas de perfil com formulários editáveis e validação no cliente.
 
-### RF31 - Calcular idade do usuário
+## RF31 - Calcular idade do usuário
 
 O sistema deve calcular a idade do usuário com base na data de nascimento.
 
@@ -482,7 +480,7 @@ O sistema deve calcular a idade do usuário com base na data de nascimento.
 
 > Este requisito ensina a trabalhar com objetos de data e cálculos de diferença entre datas em JavaScript.
 
-### RF32 - Exibir painel de progresso
+## RF32 - Exibir painel de progresso
 
 O aplicativo deve oferecer um painel com o progresso do usuário em relação às metas.
 
@@ -503,7 +501,7 @@ O aplicativo deve oferecer um painel com o progresso do usuário em relação à
 
 > Este requisito incentiva a criação de componentes de visualização personalizados.
 
-### RF33 - Registrar frequência cardíaca
+## RF33 - Registrar frequência cardíaca
 
 O sistema deve permitir o registro da frequência cardíaca do usuário.
 
@@ -519,7 +517,7 @@ O sistema deve permitir o registro da frequência cardíaca do usuário.
 
 > Este requisito ensina a lidar com dados de sensores externos e a oferecer alternativas de entrada manual.
 
-### RF34 - Exercício de respiração guiada
+## RF34 - Exercício de respiração guiada
 
 O aplicativo deve enviar lembretes diários para que o usuário realize exercícios de respiração profunda.
 
@@ -534,7 +532,7 @@ O aplicativo deve enviar lembretes diários para que o usuário realize exercíc
 
 > Este requisito aborda a criação de animações simples para orientar o usuário durante uma atividade de bem-estar.
 
-### RF35 - Avaliar qualidade do sono
+## RF35 - Avaliar qualidade do sono
 
 O sistema deve calcular a qualidade do sono com base nas horas registradas pelo usuário.
 
@@ -549,7 +547,7 @@ O sistema deve calcular a qualidade do sono com base nas horas registradas pelo 
 
 > Este requisito ensina a criar métricas simples de saúde e feedback textual personalizado.
 
-### RF36 - Criar lembretes de medicação
+## RF36 - Criar lembretes de medicação
 
 O aplicativo deve permitir que o usuário defina lembretes para medicamentos.
 
@@ -565,7 +563,7 @@ O aplicativo deve permitir que o usuário defina lembretes para medicamentos.
 
 > Este requisito explora notificações recorrentes e a gestão de tarefas relacionadas à saúde.
 
-### RF37 - Gerar relatório semanal em PDF
+## RF37 - Gerar relatório semanal em PDF
 
 O sistema deve gerar um relatório semanal contendo as métricas registradas pelo usuário.
 
@@ -584,7 +582,7 @@ O sistema deve gerar um relatório semanal contendo as métricas registradas pel
 
 > Este requisito ensina a gerar documentos complexos no dispositivo e compartilhar arquivos.
 
-### RF38 - Comparar dados com semanas anteriores
+## RF38 - Comparar dados com semanas anteriores
 
 O aplicativo deve permitir que o usuário compare os dados atuais com os de semanas anteriores.
 
@@ -595,7 +593,7 @@ O aplicativo deve permitir que o usuário compare os dados atuais com os de sema
 
 > Este requisito aborda a comparação entre conjuntos de dados e a criação de gráficos comparativos.
 
-### RF39 - Sistema de conquistas
+## RF39 - Sistema de conquistas
 
 O sistema deve implementar conquistas ou badges para marcos atingidos pelo usuário.
 
@@ -606,7 +604,7 @@ O sistema deve implementar conquistas ou badges para marcos atingidos pelo usuá
 
 > Este requisito ensina conceitos básicos de gamificação utilizando regras de negócio.
 
-### RF40 - Compartilhar conquistas
+## RF40 - Compartilhar conquistas
 
 O aplicativo deve permitir que o usuário compartilhe suas conquistas em redes sociais.
 
@@ -623,7 +621,7 @@ O aplicativo deve permitir que o usuário compartilhe suas conquistas em redes s
 
 > Este requisito aborda a captura de componentes como imagens e a integração com o compartilhamento nativo.
 
-### RF41 - Sincronizar dados entre dispositivos
+## RF41 - Sincronizar dados entre dispositivos
 
 O sistema deve sincronizar os dados do usuário entre diferentes dispositivos utilizando a mesma conta.
 
@@ -634,7 +632,7 @@ O sistema deve sincronizar os dados do usuário entre diferentes dispositivos ut
 
 > Este requisito ensina estratégias de sincronização cliente-servidor e gerenciamento de conflitos de dados.
 
-### RF42 - Alterar unidades de medida
+## RF42 - Alterar unidades de medida
 
 O aplicativo deve permitir que o usuário altere as unidades utilizadas pelo sistema.
 
@@ -651,7 +649,7 @@ O aplicativo deve permitir que o usuário altere as unidades utilizadas pelo sis
 
 > Este requisito aborda configurações globais e propagação de mudanças pela aplicação.
 
-### RF43 - Exportar e importar configurações
+## RF43 - Exportar e importar configurações
 
 O sistema deve permitir a exportação e importação das configurações do aplicativo.
 
@@ -666,7 +664,7 @@ O sistema deve permitir a exportação e importação das configurações do apl
 
 > Este requisito ensina a serializar e desserializar objetos complexos e trabalhar com arquivos no Android.
 
-### RF44 - Calcular gasto calórico basal
+## RF44 - Calcular gasto calórico basal
 
 O aplicativo deve calcular o gasto calórico basal do usuário utilizando a equação de Harris-Benedict.
 
@@ -683,7 +681,7 @@ O aplicativo deve calcular o gasto calórico basal do usuário utilizando a equa
 
 > Este requisito envolve a implementação de fórmulas científicas e a apresentação de informações contextuais.
 
-### RF45 - Registrar humor diário
+## RF45 - Registrar humor diário
 
 O sistema deve permitir que o usuário registre seu humor diariamente.
 
@@ -698,7 +696,7 @@ O sistema deve permitir que o usuário registre seu humor diariamente.
 
 > Este requisito ensina a trabalhar com diferentes tipos de entrada e a relacionar informações de diferentes naturezas.
 
-### RF46 - Exibir gráfico de balanço energético
+## RF46 - Exibir gráfico de balanço energético
 
 O aplicativo deve exibir um gráfico relacionando calorias consumidas e calorias gastas.
 
@@ -714,7 +712,7 @@ O aplicativo deve exibir um gráfico relacionando calorias consumidas e calorias
 
 > Este requisito aborda visualizações bidimensionais e relações entre duas variáveis.
 
-### RF47 - Configurar jejum intermitente
+## RF47 - Configurar jejum intermitente
 
 O sistema deve permitir que o usuário defina um período de jejum intermitente.
 
@@ -730,7 +728,7 @@ O sistema deve permitir que o usuário defina um período de jejum intermitente.
 
 > Este requisito ensina a manipular temporizadores e contagens regressivas em tempo real.
 
-### RF48 - Oferecer treino guiado de alta intensidade
+## RF48 - Oferecer treino guiado de alta intensidade
 
 O aplicativo deve oferecer um modo de treino guiado para exercícios de alta intensidade.
 
@@ -748,7 +746,7 @@ O aplicativo deve oferecer um modo de treino guiado para exercícios de alta int
 
 > Este requisito explora sons, vibração e temporizadores em React Native.
 
-### RF49 - Registrar oxigenação no sangue
+## RF49 - Registrar oxigenação no sangue
 
 O sistema deve permitir que o usuário registre seu nível de oxigenação no sangue.
 
@@ -764,7 +762,7 @@ O sistema deve permitir que o usuário registre seu nível de oxigenação no sa
 
 > Este requisito aborda a integração com dispositivos via Bluetooth e o tratamento de dados de saúde mais avançados.
 
-### RF50 - Adicionar fotos às refeições
+## RF50 - Adicionar fotos às refeições
 
 O aplicativo deve permitir que o usuário adicione fotos aos registros de refeições.
 
@@ -780,7 +778,7 @@ O aplicativo deve permitir que o usuário adicione fotos aos registros de refei�
 
 > Este requisito ensina a trabalhar com câmera, armazenamento local e arquivos de mídia.
 
-### RF51 - Comprimir imagens
+## RF51 - Comprimir imagens
 
 O sistema deve comprimir as imagens capturadas antes de armazená-las ou enviá-las ao servidor.
 
@@ -796,7 +794,7 @@ O sistema deve comprimir as imagens capturadas antes de armazená-las ou enviá-
 
 > Este requisito ensina técnicas de otimização de recursos de mídia em aplicativos móveis.
 
-### RF52 - Exibir fotos das refeições em carrossel
+## RF52 - Exibir fotos das refeições em carrossel
 
 O aplicativo deve permitir que o usuário visualize as fotos das refeições em formato de carrossel.
 
@@ -807,7 +805,7 @@ O aplicativo deve permitir que o usuário visualize as fotos das refeições em 
 
 > Este requisito aborda a criação de componentes de carrossel e a gestão de índices de exibição.
 
-### RF53 - Buscar registros por data
+## RF53 - Buscar registros por data
 
 O sistema deve permitir que o usuário pesquise registros por uma data específica.
 
@@ -826,7 +824,7 @@ O sistema deve permitir que o usuário pesquise registros por uma data específi
 
 > Este requisito ensina a trabalhar com seletores de data e filtros baseados em datas.
 
-### RF54 - Calcular tendência de passos
+## RF54 - Calcular tendência de passos
 
 O aplicativo deve calcular a média de passos dos últimos 7 dias e compará-la com os 7 dias anteriores.
 
@@ -838,7 +836,7 @@ O aplicativo deve calcular a média de passos dos últimos 7 dias e compará-la 
 
 > Este requisito aborda análise simples de tendências e indicadores visuais.
 
-### RF55 - Desativar notificações temporariamente
+## RF55 - Desativar notificações temporariamente
 
 O sistema deve permitir que o usuário suspenda temporariamente as notificações.
 
@@ -855,7 +853,7 @@ O sistema deve permitir que o usuário suspenda temporariamente as notificaçõe
 
 > Este requisito ensina a gerenciar preferências temporárias sem remover configurações permanentes.
 
-### RF56 - Exibir ajuda e tutorial
+## RF56 - Exibir ajuda e tutorial
 
 O aplicativo deve oferecer uma tela de ajuda e um tutorial interativo.
 
@@ -874,7 +872,7 @@ O aplicativo deve oferecer uma tela de ajuda e um tutorial interativo.
 
 > Este requisito aborda onboarding e gerenciamento do estado de primeira execução.
 
-### RF57 - Cadastrar múltiplos perfis de saúde
+## RF57 - Cadastrar múltiplos perfis de saúde
 
 O sistema deve permitir que o usuário cadastre múltiplos perfis de saúde.
 
@@ -890,7 +888,7 @@ O sistema deve permitir que o usuário cadastre múltiplos perfis de saúde.
 
 > Este requisito ensina a gerenciar múltiplos estados de usuário simultaneamente.
 
-### RF58 - Sincronizar dados por perfil
+## RF58 - Sincronizar dados por perfil
 
 O aplicativo deve sincronizar separadamente os dados de cada perfil de saúde.
 
@@ -901,7 +899,7 @@ O aplicativo deve sincronizar separadamente os dados de cada perfil de saúde.
 
 > Este requisito aborda modelagem de dados com chave de perfil e filtragem no backend e frontend.
 
-### RF59 - Anexar documentos médicos
+## RF59 - Anexar documentos médicos
 
 O sistema deve permitir que o usuário anexe documentos médicos ao perfil.
 
@@ -921,7 +919,7 @@ O sistema deve permitir que o usuário anexe documentos médicos ao perfil.
 
 > Este requisito ensina a trabalhar com seleção e armazenamento de arquivos do sistema Android.
 
-### RF60 - Exibir linha do tempo
+## RF60 - Exibir linha do tempo
 
 O aplicativo deve exibir uma linha do tempo com os registros do usuário.
 
@@ -938,7 +936,7 @@ O aplicativo deve exibir uma linha do tempo com os registros do usuário.
 
 > Este requisito aborda a construção de feeds combinando dados provenientes de diferentes fontes.
 
-### RF61 - Editar ou excluir registros
+## RF61 - Editar ou excluir registros
 
 O sistema deve permitir que o usuário edite ou exclua registros cadastrados.
 
@@ -950,7 +948,7 @@ O sistema deve permitir que o usuário edite ou exclua registros cadastrados.
 
 > Este requisito ensina a implementar operações CRUD completas.
 
-### RF62 - Calcular ritmo médio de corrida
+## RF62 - Calcular ritmo médio de corrida
 
 O aplicativo deve calcular o ritmo médio de corrida.
 
@@ -965,7 +963,7 @@ O aplicativo deve calcular o ritmo médio de corrida.
 
 > Este requisito aborda métricas específicas de atividades e formatação de unidades.
 
-### RF63 - Criar planos de treino semanais
+## RF63 - Criar planos de treino semanais
 
 O sistema deve permitir que o usuário crie planos semanais de treino.
 
@@ -980,7 +978,7 @@ O sistema deve permitir que o usuário crie planos semanais de treino.
 
 > Este requisito ensina a estruturar dados de planejamento e utilizar notificações baseadas em calendário.
 
-### RF64 - Alertar proximidade da meta de passos
+## RF64 - Alertar proximidade da meta de passos
 
 O aplicativo deve alertar o usuário quando ele estiver próximo de atingir sua meta diária de passos.
 
@@ -991,7 +989,7 @@ O aplicativo deve alertar o usuário quando ele estiver próximo de atingir sua 
 
 > Este requisito aborda regras de verificação de metas e mensagens contextuais.
 
-### RF65 - Compartilhar resumo diário com médico
+## RF65 - Compartilhar resumo diário com médico
 
 O sistema deve permitir que o usuário compartilhe com seu médico um resumo das métricas do dia.
 
@@ -1006,7 +1004,7 @@ O sistema deve permitir que o usuário compartilhe com seu médico um resumo das
 
 > Este requisito ensina a criar relatórios resumidos e utilizar a API de compartilhamento.
 
-### RF66 - Operar em modo offline
+## RF66 - Operar em modo offline
 
 O aplicativo deve permitir a utilização de dados previamente sincronizados mesmo sem conexão com a internet.
 
@@ -1018,7 +1016,7 @@ O aplicativo deve permitir a utilização de dados previamente sincronizados mes
 
 > Este requisito aborda estratégias offline-first e sincronização posterior de dados.
 
-### RF67 - Limpar registros antigos
+## RF67 - Limpar registros antigos
 
 O sistema deve permitir a limpeza automática de registros com mais de um ano.
 
@@ -1028,7 +1026,7 @@ O sistema deve permitir a limpeza automática de registros com mais de um ano.
 
 > Este requisito ensina a criar rotinas de manutenção e confirmações antes de operações destrutivas.
 
-### RF68 - Definir limite de calorias por refeição
+## RF68 - Definir limite de calorias por refeição
 
 O aplicativo deve permitir que o usuário defina um limite máximo de calorias por refeição.
 
@@ -1039,7 +1037,7 @@ O aplicativo deve permitir que o usuário defina um limite máximo de calorias p
 
 > Este requisito aborda validação de valores em tempo real e feedback imediato ao usuário.
 
-### RF69 - Gerar QR Code do perfil
+## RF69 - Gerar QR Code do perfil
 
 O sistema deve gerar um código QR único para o perfil do usuário.
 
@@ -1056,7 +1054,7 @@ O sistema deve gerar um código QR único para o perfil do usuário.
 
 > Este requisito ensina a geração e leitura de códigos QR.
 
-### RF70 - Exibir lista de amigos
+## RF70 - Exibir lista de amigos
 
 O aplicativo deve exibir uma lista dos amigos do usuário.
 
@@ -1068,7 +1066,7 @@ O aplicativo deve exibir uma lista dos amigos do usuário.
 
 > Este requisito aborda a criação de listas contendo informações relacionadas a outros usuários.
 
-### RF71 - Interagir com atividades de amigos
+## RF71 - Interagir com atividades de amigos
 
 O sistema deve permitir interações com atividades públicas de amigos.
 
@@ -1079,7 +1077,7 @@ O sistema deve permitir interações com atividades públicas de amigos.
 
 > Este requisito ensina a implementar funcionalidades sociais com comentários e contagem de curtidas.
 
-### RF72 - Estimar tempo para atingir meta de peso
+## RF72 - Estimar tempo para atingir meta de peso
 
 O aplicativo deve estimar o tempo necessário para o usuário atingir sua meta de peso.
 
@@ -1094,7 +1092,7 @@ O aplicativo deve estimar o tempo necessário para o usuário atingir sua meta d
 
 > Este requisito aborda projeções simples de dados futuros utilizando tendências atuais.
 
-### RF73 - Personalizar cor do tema
+## RF73 - Personalizar cor do tema
 
 O sistema deve permitir que o usuário personalize a cor principal do aplicativo.
 
@@ -1108,7 +1106,7 @@ O sistema deve permitir que o usuário personalize a cor principal do aplicativo
 
 > Este requisito ensina a implementar personalização de interface por meio de estilos dinâmicos.
 
-### RF74 - Exibir resumo diário na tela inicial
+## RF74 - Exibir resumo diário na tela inicial
 
 O aplicativo deve exibir um resumo das principais informações do dia na tela inicial.
 
@@ -1124,7 +1122,7 @@ O aplicativo deve exibir um resumo das principais informações do dia na tela i
 
 > Este requisito aborda agregação de dados e atualização eficiente de componentes em tempo real.
 
-### RF75 - Registrar pressão arterial
+## RF75 - Registrar pressão arterial
 
 O sistema deve permitir que o usuário registre manualmente sua pressão arterial.
 
@@ -1140,7 +1138,7 @@ O sistema deve permitir que o usuário registre manualmente sua pressão arteria
 
 > Este requisito ensina a trabalhar com dados de saúde mais complexos e múltiplas séries em gráficos.
 
-### RF76 - Registrar sintomas diários
+## RF76 - Registrar sintomas diários
 
 O aplicativo deve permitir que o usuário registre sintomas apresentados durante o dia.
 
@@ -1156,7 +1154,7 @@ O aplicativo deve permitir que o usuário registre sintomas apresentados durante
 
 > Este requisito aborda a criação de um diário de sintomas e a identificação manual de possíveis padrões.
 
-### RF77 - Ativar modo de foco
+## RF77 - Ativar modo de foco
 
 O sistema deve oferecer um modo de foco para evitar distrações durante determinadas atividades.
 
@@ -1171,7 +1169,7 @@ O sistema deve oferecer um modo de foco para evitar distrações durante determi
 
 > Este requisito ensina a controlar o fluxo de notificações com base no estado global da aplicação.
 
-### RF78 - Calcular necessidade de hidratação
+## RF78 - Calcular necessidade de hidratação
 
 O aplicativo deve calcular a quantidade recomendada de água para o usuário.
 
@@ -1186,7 +1184,7 @@ O aplicativo deve calcular a quantidade recomendada de água para o usuário.
 
 > Este requisito aborda recomendações personalizadas baseadas em múltiplos fatores.
 
-### RF79 - Criar lembrete semanal de pesagem
+## RF79 - Criar lembrete semanal de pesagem
 
 O sistema deve permitir que o usuário configure lembretes para se pesar semanalmente.
 
@@ -1202,7 +1200,7 @@ O sistema deve permitir que o usuário configure lembretes para se pesar semanal
 
 > Este requisito ensina a criar lembretes recorrentes com ações associadas.
 
-### RF80 - Exibir frequência cardíaca média da atividade
+## RF80 - Exibir frequência cardíaca média da atividade
 
 O aplicativo deve exibir a frequência cardíaca média durante uma atividade física.
 
@@ -1213,7 +1211,7 @@ O aplicativo deve exibir a frequência cardíaca média durante uma atividade f�
 
 > Este requisito aborda a integração de sensores externos e a utilização de entrada manual como alternativa.
 
-### RF81 - Gerar relatório mensal de progresso
+## RF81 - Gerar relatório mensal de progresso
 
 O sistema deve gerar um relatório mensal com as principais métricas do usuário.
 
@@ -1226,7 +1224,7 @@ O sistema deve gerar um relatório mensal com as principais métricas do usuári
 
 > Este requisito ensina a gerar textos dinamicamente com base em dados numéricos.
 
-### RF82 - Adicionar fotos de antes e depois
+## RF82 - Adicionar fotos de antes e depois
 
 O aplicativo deve permitir que o usuário adicione fotos para acompanhar sua transformação física.
 
@@ -1242,7 +1240,7 @@ O aplicativo deve permitir que o usuário adicione fotos para acompanhar sua tra
 
 > Este requisito aborda a gestão de imagens sensíveis e a criação de um álbum pessoal.
 
-### RF83 - Sincronizar dados periodicamente
+## RF83 - Sincronizar dados periodicamente
 
 O sistema deve sincronizar automaticamente os dados com o servidor.
 
@@ -1261,7 +1259,7 @@ O sistema deve sincronizar automaticamente os dados com o servidor.
 
 > Este requisito ensina a implementar sincronização periódica em segundo plano.
 
-### RF84 - Exportar backup completo em JSON
+## RF84 - Exportar backup completo em JSON
 
 O aplicativo deve permitir que o usuário exporte todos os seus dados de saúde.
 
@@ -1277,7 +1275,7 @@ O aplicativo deve permitir que o usuário exporte todos os seus dados de saúde.
 
 > Este requisito aborda a criação de backups completos e a possibilidade de restauração em outro dispositivo.
 
-### RF85 - Exibir mensagem de boas-vindas
+## RF85 - Exibir mensagem de boas-vindas
 
 O sistema deve exibir uma mensagem personalizada de boas-vindas na tela inicial.
 
@@ -1301,9 +1299,9 @@ O sistema deve exibir uma mensagem personalizada de boas-vindas na tela inicial.
 - Existem “atividades públicas”, mas não existe requisito para torná-las públicas ou privadas (eu posso não querer que vejam minhas atividades).
 - A RF3 e a RF74 são praticamente idênticas.
 
-## Não Funcionais
+# Não Funcionais
 
-### RNF1 - Tempo de inicialização
+## RNF1 - Tempo de inicialização
 
 O aplicativo deve possuir tempo de inicialização inferior a 3 segundos em dispositivos Android com especificações mínimas.
 
@@ -1318,7 +1316,7 @@ O aplicativo deve possuir tempo de inicialização inferior a 3 segundos em disp
 
 > Este requisito é importante para aprender técnicas de otimização do carregamento da aplicação.
 
-### RNF2 - Consumo de memória
+## RNF2 - Consumo de memória
 
 O sistema deve consumir no máximo 50 MB de memória RAM durante o uso ativo.
 
@@ -1333,7 +1331,7 @@ O sistema deve consumir no máximo 50 MB de memória RAM durante o uso ativo.
 
 > Este requisito aborda a gestão de memória em React Native, incluindo desmontagem correta de componentes e liberação de recursos pesados.
 
-### RNF3 - Funcionamento offline
+## RNF3 - Funcionamento offline
 
 A aplicação deve funcionar em modo offline por até 24 horas.
 
@@ -1348,7 +1346,7 @@ A aplicação deve funcionar em modo offline por até 24 horas.
 
 > Este requisito ensina a projetar aplicações resilientes a falhas de rede utilizando armazenamento local e filas de sincronização.
 
-### RNF4 - Controle de versão
+## RNF4 - Controle de versão
 
 O código-fonte do aplicativo deve ser mantido em um sistema de controle de versão.
 
@@ -1363,7 +1361,7 @@ O código-fonte do aplicativo deve ser mantido em um sistema de controle de vers
 
 > Este requisito é fundamental para o aprendizado de trabalho colaborativo e gerenciamento de código em projetos reais.
 
-### RNF5 - Padrão visual da interface
+## RNF5 - Padrão visual da interface
 
 A interface do usuário deve seguir as diretrizes do Material Design para Android.
 
@@ -1374,7 +1372,7 @@ A interface do usuário deve seguir as diretrizes do Material Design para Androi
 
 > Este requisito ensina a importância de seguir guias de design para criar interfaces consistentes e intuitivas.
 
-### RNF6 - Capacidade de registros
+## RNF6 - Capacidade de registros
 
 O sistema deve suportar até 1.000 registros de atividades por usuário sem perda significativa de desempenho.
 
@@ -1394,7 +1392,7 @@ O sistema deve suportar até 1.000 registros de atividades por usuário sem perd
 
 > Este requisito aborda a otimização de consultas e a renderização eficiente de listas extensas.
 
-### RNF7 - Taxa de falhas
+## RNF7 - Taxa de falhas
 
 A aplicação deve apresentar uma taxa de falhas inferior a 1% em testes de estresse.
 
@@ -1410,7 +1408,7 @@ A aplicação deve apresentar uma taxa de falhas inferior a 1% em testes de estr
 
 > Este requisito ensina a desenvolver código robusto e tratar exceções adequadamente para prevenir falhas.
 
-### RNF8 - Tempo de resposta do servidor
+## RNF8 - Tempo de resposta do servidor
 
 O tempo de resposta das operações de leitura e escrita no servidor Node.js não deve exceder 2 segundos em condições normais de rede.
 
@@ -1430,7 +1428,7 @@ O tempo de resposta das operações de leitura e escrita no servidor Node.js nã
 
 > Este requisito aborda a otimização do backend para garantir uma experiência responsiva.
 
-### RNF9 - Compatibilidade com Android
+## RNF9 - Compatibilidade com Android
 
 O aplicativo deve ser compatível com versões do Android a partir da API 23.
 
@@ -1441,7 +1439,7 @@ O aplicativo deve ser compatível com versões do Android a partir da API 23.
 
 > Este requisito ensina a lidar com compatibilidade entre versões, permissões e recursos específicos de diferentes APIs do Android.
 
-### RNF10 - Cobertura de testes
+## RNF10 - Cobertura de testes
 
 A base de código deve possuir cobertura mínima de testes unitários de 70% para funções relacionadas à lógica de negócio.
 
