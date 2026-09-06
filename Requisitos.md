@@ -668,6 +668,8 @@ O sistema deve permitir a exportação e importação das configurações do apl
 
 O aplicativo deve calcular o gasto calórico basal do usuário utilizando a equação de Harris-Benedict.
 
+!!! gênero não é pedido em nenhum lugar
+
 **Entrada:**
 
 * peso
@@ -1058,6 +1060,8 @@ O sistema deve gerar um código QR único para o perfil do usuário.
 
 O aplicativo deve exibir uma lista dos amigos do usuário.
 
+!!! não tem requisito para gerenciar os amigos
+
 **Dados exibidos:**
 
 * progresso semanal
@@ -1109,6 +1113,8 @@ O sistema deve permitir que o usuário personalize a cor principal do aplicativo
 ## RF74 - Exibir resumo diário na tela inicial
 
 O aplicativo deve exibir um resumo das principais informações do dia na tela inicial.
+
+!!! igual o RF3
 
 **Dados exibidos:**
 
