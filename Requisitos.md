@@ -65,8 +65,6 @@ refletir as mudanças em tempo real na interface.
 
 O sistema deve calcular e exibir o progresso diario de consumo de agua com base em uma meta definida pelo usuario.
 
-!!! não tem requisito para definir meta de consumo de água do usuário
-
 **Comportamento esperado:**
 - utilizar a meta diária definida pelo usuario
 - exibir uma barra de progresso visual
@@ -123,12 +121,13 @@ O aplicativo deve fornecer uma calculadora de indice de massa corporal (IMC) que
 
 ## RF9 - Definir metas pessoais
 
-O sistema deve permitir que o usuario defina metas pessoais de peso, passos diarios e calorias diarias.
+O sistema deve permitir que o usuario defina metas pessoais de peso, passos diarios, calorias diarias e consumo diário de água.
 
 **Metas:**
 - peso
 - passos diarios
 - calorias diarias
+- consumo de água
 
 **Persistencia:**
 - servidor
@@ -461,6 +460,7 @@ O aplicativo deve permitir que o usuário visualize e edite seu perfil.
 * data de nascimento
 * peso atual
 * altura
+* gênero
 
 **Validações:**
 
@@ -667,8 +667,6 @@ O sistema deve permitir a exportação e importação das configurações do apl
 ## RF44 - Calcular gasto calórico basal
 
 O aplicativo deve calcular o gasto calórico basal do usuário utilizando a equação de Harris-Benedict.
-
-!!! gênero não é pedido em nenhum lugar
 
 **Entrada:**
 
@@ -1298,9 +1296,7 @@ O sistema deve exibir uma mensagem personalizada de boas-vindas na tela inicial.
 
 # Importante !!
 
-- Falta o requisito para definir a meta diária de água.
 - Falta o login com e-mail e senha.
-- O RF44 precisa de “gênero”, mas em nenhum lugar pede para cadastrar isso.
 - RF24 menciona um “perfil nutricional”, mas “Perfil nutricional” não foi definido.
 - Existem “atividades públicas”, mas não existe requisito para torná-las públicas ou privadas (eu posso não querer que vejam minhas atividades).
 - A RF3 e a RF74 são praticamente idênticas.
