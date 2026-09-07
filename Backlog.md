@@ -1,13 +1,4 @@
-# Product Backlog
-
-- Registrar consumo de água
-- Registrar atividades físicas
-- Registrar refeições diárias
-- Exibir consumo de água na tela inicial
-- Exibir calorias consumidas na tela inicial
-- Exibir contagem de passos na tela inicial
-- Criar conta
-
+# Água
 
 ## US1 - Registrar consumo de água
 
@@ -58,7 +49,7 @@ para me estimular a me manter hidratado.
 **Requisitos Relacionados**
 - [RF9](Requisitos#rf9---definir-metas-pessoais)
 
-## US4 - Exibir progresso de consumo de água
+## US4 - Exibir progresso de meta de consumo de água
 
 Como usuário,
 quero acompanhar o progresso da minha meta diária de consumo de água,
@@ -68,12 +59,14 @@ para saber meu progresso atual em relação à meta.
 
 **Critérios de Aceitação**
 - o progresso da meta diária deve ser exibido por meio de uma barra de progresso
-- após novo registro, o progresso exibido deve ser atualizado
+- o sistema deve exibir a porcentagem de consumo de água em relação à meta diária
+- a porcentagem deve ser calculada com base no consumo diário atual e na meta diária definida pelo usuário
+- após um novo registro, edição ou exclusão de consumo de água, o progresso exibido deve ser atualizado
 
 **Requisitos Relacionados**
 - [RF5](Requisitos#rf5---progresso-diário-de-consumo-de-água)
 
-## USX - Editar e excluir consume de água
+## US5 - Editar e excluir consumo de água
 
 Como usuário,
 quero editar e excluir registros dos meus consumos de água,
@@ -81,5 +74,46 @@ para corrigir algum eventual erro.
 
 **Prioridade: Média**
 
+**Critérios de Aceitação**
+- o usuário deve poder editar a quantidade de água de um consumo já registrado
+- o valor editado deve ser maior que zero
+- o usuário deve poder excluir um registro de consumo de água
+- após a edição ou exclusão de um registro, o consumo diário e o progresso da meta devem ser atualizados
+
 **Requisitos Relacionados**
 - [RF61](Requisitos#rf61---editar-ou-excluir-registros)
+
+## US6 - Visualizar recomendação de hidratação diária
+
+Como usuário,
+quero visualizar a quantidade de água recomendada para mim por dia,
+para saber quanto devo consumir para me manter hidratado.
+
+**Prioridade: Média**
+
+**Critérios de Aceitação**
+- o sistema deve calcular a quantidade recomendada de água para o usuário
+- o cálculo deve considerar o peso do usuário
+- o cálculo deve considerar as atividades físicas realizadas pelo usuário
+- a quantidade recomendada deve ser exibida em mL ou litros
+- a recomendação deve ser atualizada quando os dados utilizados no cálculo forem alterados
+
+**Requisitos Relacionados**
+- [RF78](Requisitos#rf78---calcular-necessidade-de-hidratação)
+
+## US7 - Receber lembrete para beber água
+
+Como usuário,
+quero receber lembretes para beber água ao longo do dia,
+para me ajudar a manter uma rotina de hidratação.
+
+**Prioridade: Média**
+
+**Critérios de Aceitação**
+- o sistema deve enviar uma notificação local lembrando o usuário de beber água
+- a notificação deve ser enviada nos horários definidos para o lembrete de hidratação
+- o sistema deve solicitar a permissão necessária para exibir notificações no dispositivo
+- caso o usuário não conceda permissão para notificações, o aplicativo deve continuar funcionando normalmente
+
+**Requisitos Relacionados**
+- [RF11](Requisitos#rf11---exibir-notificações-push-locais)
