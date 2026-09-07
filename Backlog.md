@@ -24,7 +24,7 @@ para atualizar meu consumo diário.
 - após o registro o consumo deve ser adicionado ao total diário
 
 **Requisitos Relacionados**
-- [RF4](Requisitos.md#rf4---registrar-consumo-de-água)
+- [RF4](./Requisitos.md#rf4---registrar-consumo-de-água)
 
 ## US2 - Exibir consumo diário de água
 
@@ -39,8 +39,8 @@ para acompanhar meu consumo diário de água.
 - após novo registro, o total exibido deve ser atualizado
 
 **Requisitos Relacionados**
-- [RF3](Requisitos.md#rf3---exibir-tela-inicial)
-- [RF74](Requisitos.md#rf74---exibir-resumo-diário-na-tela-inicial)
+- [RF3](./Requisitos.md#rf3---exibir-tela-inicial)
+- [RF74](./Requisitos.md#rf74---exibir-resumo-diário-na-tela-inicial)
 
 ## US3 - Criar meta diária de água
 
@@ -56,7 +56,7 @@ para me estimular a me manter hidratado.
 - a meta configurada deve ser registrada nas metas pessoais do usuário
 
 **Requisitos Relacionados**
-- [RF9](Requisitos.md#rf9---definir-metas-pessoais)
+- [RF9](./Requisitos.md#rf9---definir-metas-pessoais)
 
 ## US4 - Exibir progresso de consumo de água
 
@@ -71,7 +71,7 @@ para saber meu progresso atual em relação à meta.
 - após novo registro, o progresso exibido deve ser atualizado
 
 **Requisitos Relacionados**
-- [RF5](Requisitos.md#rf5---progresso-diário-de-consumo-de-água)
+- [RF5](./Requisitos.md#rf5---progresso-diário-de-consumo-de-água)
 
 ## USX - Editar e excluir consume de água
 
@@ -82,4 +82,4 @@ para corrigir algum eventual erro.
 **Prioridade: Média**
 
 **Requisitos Relacionados**
-- [RF61](Requisitos.md#rf61---editar-ou-excluir-registros)
+- [RF61](./Requisitos.md#rf61---editar-ou-excluir-registros)
