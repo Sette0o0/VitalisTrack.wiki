@@ -1058,8 +1058,6 @@ O sistema deve gerar um código QR único para o perfil do usuário.
 
 O aplicativo deve exibir uma lista dos amigos do usuário.
 
-!!! não tem requisito para gerenciar os amigos
-
 **Dados exibidos:**
 
 * progresso semanal
@@ -1111,8 +1109,6 @@ O sistema deve permitir que o usuário personalize a cor principal do aplicativo
 ## RF74 - Exibir resumo diário na tela inicial
 
 O aplicativo deve exibir um resumo das principais informações do dia na tela inicial.
-
-!!! igual o RF3
 
 **Dados exibidos:**
 
@@ -1294,13 +1290,71 @@ O sistema deve exibir uma mensagem personalizada de boas-vindas na tela inicial.
 
 > Este requisito ensina a consumir APIs externas de conteúdo e exibir informações dinâmicas.
 
-# Importante !!
+## RF86 - Login com e-mail e senha
 
-- Falta o login com e-mail e senha.
-- RF24 menciona um “perfil nutricional”, mas “Perfil nutricional” não foi definido.
-- Existem “atividades públicas”, mas não existe requisito para torná-las públicas ou privadas (eu posso não querer que vejam minhas atividades).
-- A RF3 e a RF74 são praticamente idênticas.
-- não tem gerenciamento de amigos
+O sistema deve permitir que o usuário faça login com seu e-mail e senha.
+
+**Entrada:**
+- endereço de email
+- senha
+
+**Validações:**
+- formato de email
+
+## RF87 - Definir perfil nutricional
+
+O sistema deve permitir que o usuário defina e edite informações básicas do seu perfil nutricional.
+
+**Dados do perfil nutricional:**
+- objetivo nutricional
+- perder peso
+- manter peso
+- ganhar peso
+- restrições alimentares
+- preferências alimentares
+
+**Persistência:**
+- servidor
+- perfil do usuário
+
+**Comportamento esperado:**
+- permitir a edição das informações do perfil nutricional
+- disponibilizar essas informações para a recomendação de receitas
+
+> Este requisito permite armazenar informações básicas sobre os objetivos e preferências alimentares do usuário para auxiliar na recomendação de receitas.
+
+## RF88 - Configurar privacidade das atividades
+
+O sistema deve permitir que o usuário defina a visibilidade de suas atividades físicas.
+
+**Opções de visibilidade:**
+- pública para amigos
+- privada
+
+**Comportamento esperado:**
+- permitir definir a visibilidade ao registrar ou editar uma atividade
+- impedir que atividades privadas sejam exibidas para outros usuários
+- permitir alterar a visibilidade posteriormente
+- somente atividades públicas devem permitir curtidas e comentários de amigos
+
+> Este requisito ensina a implementar regras de autorização e controle de acesso a dados compartilhados entre usuários.
+
+## RF89 - Gerenciar amigos
+
+O aplicativo deve permitir que o usuário gerencie sua lista de amigos.
+
+**Ações disponíveis:**
+- visualizar solicitações de amizade
+- aceitar solicitações de amizade
+- recusar solicitações de amizade
+- remover amigos
+
+**Comportamento esperado:**
+- atualizar a lista de amigos após cada alteração
+- impedir interações com atividades de usuários que não sejam amigos
+- manter a relação de amizade sincronizada com o servidor
+
+> Este requisito aborda o gerenciamento de relacionamentos entre usuários e a atualização de dados sociais no cliente e no servidor.
 
 # Não Funcionais
 
