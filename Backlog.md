@@ -1,6 +1,23 @@
+# Critérios Globais de Qualidade
+
+Estes critérios compõem a definição de pronto de todas as histórias às quais se aplicam. Eles não representam histórias independentes e devem ser verificados junto aos respectivos fluxos funcionais.
+
+As prioridades seguem o critério de MVP e dependências: Alta identifica fluxos essenciais ou bases para outras histórias; Média identifica extensões importantes; Baixa identifica recursos complementares de personalização, engajamento ou conveniência.
+
+- [RNF1](Requisitos#rnf1---tempo-de-inicialização): aplicável a todo o aplicativo; a inicialização a frio deve ocorrer em menos de 3 segundos
+- [RNF2](Requisitos#rnf2---consumo-de-memória): aplicável a todo o aplicativo; o uso ativo deve permanecer em no máximo 50 MB de RAM durante um roteiro de 1 minutos que percorra a tela inicial
+- [RNF3](Requisitos#rnf3---funcionamento-offline): aplicável às histórias de consulta, cadastro, edição e exclusão; as ações devem ser preservadas localmente por até 24 horas e sincronizadas após a reconexão
+- [RNF4](Requisitos#rnf4---controle-de-versão): aplicável a todas as entregas; deve-se utilizar Git, commits semânticos e revisão antes da integração à branch principal protegida
+- [RNF5](Requisitos#rnf5---padrão-visual-da-interface): aplicável a todas as histórias com interface; componentes, estados e padrões de acessibilidade devem seguir o Material Design para Android
+- [RNF6](Requisitos#rnf6---capacidade-de-registros): aplicável à US-031; listagens e buscas de atividades devem manter o comportamento esperado com 1.000 registros por usuário, utilizando paginação ou virtualização quando necessário
+- [RNF7](Requisitos#rnf7---taxa-de-falhas): aplicável à US-019, US-064, US-065 e US-066; uma execução de 1.000 operações de sincronização concorrente e registros simultâneos deve apresentar menos de 10 falhas
+- [RNF8](Requisitos#rnf8---tempo-de-resposta-do-servidor): aplicável às histórias que leem ou escrevem no servidor; requisições ao servidor não devem ultrapassar 2 segundos em rede estável 4g ou mais rápida
+- [RNF9](Requisitos#rnf9---compatibilidade-com-android): aplicável a todo o aplicativo; todos os fluxos devem funcionar a partir do Android API 23 até a versão mais recente suportada pelo projeto
+- [RNF10](Requisitos#rnf10---cobertura-de-testes): aplicável às histórias com lógica de negócio; o relatório deve demonstrar cobertura mínima de 70% das linhas de lógica de negócio
+
 # Água
 
-## US1 - Registrar consumo de água
+## US-001 - Registrar consumo de água
 
 Como usuário,
 quero registrar meu consumo de água durante o dia,
@@ -17,10 +34,10 @@ para atualizar meu consumo diário.
 **Requisitos Relacionados**
 - [RF4](Requisitos#rf4---registrar-consumo-de-água)
 
-## US2 - Exibir consumo diário de água
+## US-002 - Exibir consumo diário no componente de hidratação
 
 Como usuário,
-quero visualizar quanto de água ingeri ao longo do dia,
+quero visualizar no componente de hidratação quanto de água ingeri ao longo do dia,
 para acompanhar meu consumo diário de água.
 
 **Prioridade: Alta**
@@ -28,18 +45,25 @@ para acompanhar meu consumo diário de água.
 **Critérios de Aceitação**
 - o usuário deve poder ver o consumo atual de água do dia
 - após novo registro, o total exibido deve ser atualizado
+- o componente deve ser reutilizado pela tela inicial da US-014, sem criar uma segunda tela inicial
+
+**Dependências**
+- US-001 - Registrar consumo de água
+
+**Entrega Compartilhada**
+- o componente deve ser integrado pela US-014 - Visualizar resumo diário na tela inicial
 
 **Requisitos Relacionados**
-- [RF3](Requisitos#rf3---exibir-tela-inicial)
+- [RF3](Requisitos#rf3---exibir-tela-inicial) — recorte de hidratação do resumo diário
 - [RF74](Requisitos#rf74---exibir-resumo-diário-na-tela-inicial)
 
-## US3 - Criar meta diária de água
+## US-003 - Criar meta diária de água
 
 Como usuário,
 quero configurar uma meta para meu consumo de água ao longo do dia,
 para me estimular a me manter hidratado.
 
-**Prioridade: Média**
+**Prioridade: Alta**
 
 **Critérios de Aceitação**
 - o usuário deve poder informar um valor de meta personalizado em mL
@@ -49,13 +73,13 @@ para me estimular a me manter hidratado.
 **Requisitos Relacionados**
 - [RF9](Requisitos#rf9---definir-metas-pessoais)
 
-## US4 - Exibir progresso de meta de consumo de água
+## US-004 - Exibir progresso de meta de consumo de água
 
 Como usuário,
 quero acompanhar o progresso da minha meta diária de consumo de água,
 para saber meu progresso atual em relação à meta.
 
-**Prioridade: Média**
+**Prioridade: Alta**
 
 **Critérios de Aceitação**
 - o progresso da meta diária deve ser exibido por meio de uma barra de progresso
@@ -63,10 +87,14 @@ para saber meu progresso atual em relação à meta.
 - a porcentagem deve ser calculada com base no consumo diário atual e na meta diária definida pelo usuário
 - após um novo registro, edição ou exclusão de consumo de água, o progresso exibido deve ser atualizado
 
+**Dependências**
+- US-001 - Registrar consumo de água
+- US-003 - Criar meta diária de água
+
 **Requisitos Relacionados**
 - [RF5](Requisitos#rf5---progresso-diário-de-consumo-de-água)
 
-## US5 - Editar e excluir consumo de água
+## US-005 - Editar e excluir consumo de água
 
 Como usuário,
 quero editar e excluir registros dos meus consumos de água,
@@ -83,7 +111,7 @@ para corrigir algum eventual erro.
 **Requisitos Relacionados**
 - [RF61](Requisitos#rf61---editar-ou-excluir-registros)
 
-## US6 - Visualizar recomendação de hidratação diária
+## US-006 - Visualizar recomendação de hidratação diária
 
 Como usuário,
 quero visualizar a quantidade de água recomendada para mim por dia,
@@ -101,7 +129,7 @@ para saber quanto devo consumir para me manter hidratado.
 **Requisitos Relacionados**
 - [RF78](Requisitos#rf78---calcular-necessidade-de-hidratação)
 
-## US7 - Receber lembrete para beber água
+## US-007 - Receber lembrete para beber água
 
 Como usuário,
 quero receber lembretes para beber água ao longo do dia,
@@ -118,7 +146,7 @@ para me ajudar a manter uma rotina de hidratação.
 **Requisitos Relacionados**
 - [RF11](Requisitos#rf11---exibir-notificações-push-locais)
 
-## US8 - Visualizar progresso de hidratação no painel
+## US-008 - Visualizar progresso de hidratação no painel
 
 Como usuário,
 quero visualizar meu progresso de hidratação no painel de progresso,
@@ -131,13 +159,17 @@ para acompanhar minha evolução em relação à minha meta de consumo de água.
 - o usuário deve poder visualizar o progresso nos períodos diário, semanal e mensal
 - o progresso deve ser apresentado por meio de indicadores visuais
 - o painel deve utilizar anéis de progresso para representar visualmente o avanço em relação à meta
+- o indicador de hidratação deve integrar o painel geral da US-054, sem criar um painel separado
+
+**Dependências**
+- US-054 - Visualizar painel geral de progresso
 
 **Requisitos Relacionados**
 - [RF32](Requisitos#rf32---exibir-painel-de-progresso)
 
 # Autenticação e Conta
 
-## US1 - Criar uma conta
+## US-009 - Criar uma conta
 
 Como usuário,
 quero criar uma conta utilizando meu e-mail e uma senha,
@@ -155,7 +187,7 @@ para acessar as funcionalidades do aplicativo com uma conta própria.
 **Requisitos Relacionados**
 - [RF1](Requisitos#rf1---criar-uma-conta)
 
-## US2 - Entrar com e-mail e senha
+## US-010 - Entrar com e-mail e senha
 
 Como usuário,
 quero entrar na minha conta utilizando meu e-mail e senha,
@@ -172,7 +204,7 @@ para acessar meus dados e funcionalidades do aplicativo.
 **Requisitos Relacionados**
 - [RF86](Requisitos#rf86---login-com-e-mail-e-senha)
 
-## US3 - Entrar com biometria
+## US-011 - Entrar com biometria
 
 Como usuário,
 quero utilizar a biometria do meu dispositivo para entrar na minha conta,
@@ -188,7 +220,7 @@ para tornar o acesso ao aplicativo mais rápido.
 **Requisitos Relacionados**
 - [RF2](Requisitos#rf2---login-por-biometria)
 
-## US4 - Manter a sessão autenticada com JWT
+## US-012 - Manter a sessão autenticada com JWT
 
 Como usuário,
 quero que minha sessão seja autenticada de forma segura,
@@ -198,13 +230,13 @@ para acessar os recursos protegidos do aplicativo após realizar o login.
 
 **Critérios de Aceitação**
 - após o login, o servidor deve emitir um token JWT
-- o cliente deve armazenar o token recebido
+- o cliente deve armazenar o token em mecanismo protegido pelo Android, respaldado pelo Android Keystore
 - o token JWT deve ser enviado nas requisições que acessam recursos protegidos
 
 **Requisitos Relacionados**
 - [RF28](Requisitos#rf28---autenticar-utilizando-jwt)
 
-## US5 - Renovar a sessão automaticamente
+## US-013 - Renovar a sessão automaticamente
 
 Como usuário,
 quero que minha sessão seja renovada automaticamente antes de expirar,
@@ -223,7 +255,7 @@ para continuar utilizando o aplicativo sem precisar realizar o login novamente.
 
 # Tela Inicial e Resumo Diário
 
-## US1 - Visualizar resumo diário na tela inicial
+## US-014 - Visualizar resumo diário na tela inicial
 
 Como usuário,
 quero visualizar na tela inicial um resumo das minhas principais métricas do dia,
@@ -237,11 +269,16 @@ para acompanhar rapidamente meu estado diário em um único lugar.
 - o resumo deve utilizar os dados obtidos do backend por API REST
 - o resumo deve ser atualizado quando houver novos registros relacionados às métricas exibidas
 
+**Dependências**
+- US-002 - Exibir consumo diário no componente de hidratação
+- US-022 - Acompanhar consumo e meta de calorias
+- US-031 - Consultar histórico e estatísticas de atividades
+
 **Requisitos Relacionados**
 - [RF3](Requisitos#rf3---exibir-tela-inicial)
-- [RF74](Requisitos#rf74---exibir-resumo-diario-na-tela-inicial)
+- [RF74](Requisitos#rf74---exibir-resumo-diário-na-tela-inicial)
 
-## US2 - Visualizar mensagem de boas-vindas
+## US-015 - Visualizar mensagem de boas-vindas
 
 Como usuário,
 quero visualizar uma mensagem de boas-vindas personalizada na tela inicial,
@@ -259,7 +296,7 @@ para ter uma experiência inicial mais personalizada.
 
 # Perfil, Preferências e Configurações
 
-## US1 - Visualizar e editar perfil
+## US-016 - Visualizar e editar perfil
 
 Como usuário,
 quero visualizar e editar os dados do meu perfil,
@@ -276,9 +313,9 @@ para manter minhas informações pessoais atualizadas.
 
 **Requisitos Relacionados**
 - [RF30](Requisitos#rf30---visualizar-e-editar-perfil)
-- [RF31](Requisitos#rf31---calcular-idade-do-usuario)
+- [RF31](Requisitos#rf31---calcular-idade-do-usuário)
 
-## US2 - Gerenciar múltiplos perfis de saúde
+## US-017 - Gerenciar múltiplos perfis de saúde
 
 Como usuário,
 quero cadastrar e alternar entre diferentes perfis de saúde,
@@ -294,12 +331,12 @@ para acompanhar dados de diferentes membros sem precisar sair da conta.
 - dados de perfis diferentes não devem ser misturados
 
 **Requisitos Relacionados**
-- [RF57](Requisitos#rf57---cadastrar-multiplos-perfis-de-saude)
+- [RF57](Requisitos#rf57---cadastrar-múltiplos-perfis-de-saúde)
 - [RF58](Requisitos#rf58---sincronizar-dados-por-perfil)
 
 # Alimentação e Diário Alimentar
 
-## US1 - Registrar e gerenciar refeições
+## US-018 - Registrar e gerenciar refeições
 
 Como usuário,
 quero registrar, editar e excluir minhas refeições diárias,
@@ -316,27 +353,31 @@ para manter meu diário alimentar atualizado.
 - o usuário deve poder buscar refeições por uma data selecionada em calendário
 
 **Requisitos Relacionados**
-- [RF6](Requisitos#rf6---cadastrar-refeicoes-diarias)
+- [RF6](Requisitos#rf6---cadastrar-refeições-diárias)
 - [RF53](Requisitos#rf53---buscar-registros-por-data)
 - [RF61](Requisitos#rf61---editar-ou-excluir-registros)
 
-## US2 - Sincronizar refeições com o servidor
+## US-019 - Sincronizar refeições com o servidor
 
 Como usuário,
 quero sincronizar com o servidor as refeições cadastradas localmente,
 para manter meus registros alimentares disponíveis após recuperar a conexão.
 
-**Prioridade: Média**
+**Prioridade: Alta**
 
 **Critérios de Aceitação**
 - refeições cadastradas offline devem ser sincronizadas quando houver conexão com a internet
 - a sincronização deve utilizar uma fila de itens pendentes
 - falhas de sincronização devem permitir novas tentativas
 
-**Requisitos Relacionados**
-- [RF7](Requisitos#rf7---sincronizar-refeicoes-com-o-servidor)
+**Dependências**
+- US-018 - Registrar e gerenciar refeições
+- US-065 - Usar o aplicativo em modo offline
 
-## US3 - Receber lembrete para registrar refeições
+**Requisitos Relacionados**
+- [RF7](Requisitos#rf7---sincronizar-refeições-com-o-servidor)
+
+## US-020 - Receber lembrete para registrar refeições
 
 Como usuário,
 quero receber lembretes para registrar minhas refeições,
@@ -349,9 +390,9 @@ para não esquecer de manter meu diário alimentar atualizado.
 - o lembrete deve utilizar o mecanismo de notificações locais do aplicativo
 
 **Requisitos Relacionados**
-- [RF11](Requisitos#rf11---exibir-notificacoes-push-locais)
+- [RF11](Requisitos#rf11---exibir-notificações-push-locais)
 
-## US4 - Localizar alimentos e consultar informações nutricionais
+## US-021 - Localizar alimentos e consultar informações nutricionais
 
 Como usuário,
 quero localizar alimentos por código de barras ou pesquisa por nome e consultar seus dados nutricionais,
@@ -368,11 +409,11 @@ para adicionar alimentos ao diário de forma rápida e informada.
 - a pesquisa deve exibir uma lista de resultados e permitir seleção rápida
 
 **Requisitos Relacionados**
-- [RF18](Requisitos#rf18---escanear-codigo-de-barras-de-alimentos)
-- [RF19](Requisitos#rf19---exibir-informacoes-nutricionais-do-alimento)
+- [RF18](Requisitos#rf18---escanear-código-de-barras-de-alimentos)
+- [RF19](Requisitos#rf19---exibir-informações-nutricionais-do-alimento)
 - [RF20](Requisitos#rf20---pesquisar-alimentos-por-nome)
 
-## US5 - Acompanhar consumo e meta de calorias
+## US-022 - Acompanhar consumo e meta de calorias
 
 Como usuário,
 quero acompanhar meu consumo calórico em relação à minha meta e aos limites por refeição,
@@ -390,10 +431,10 @@ para controlar melhor minha alimentação ao longo do dia.
 
 **Requisitos Relacionados**
 - [RF9](Requisitos#rf9---definir-metas-pessoais)
-- [RF21](Requisitos#rf21---registrar-consumo-calorico-diario)
-- [RF68](Requisitos#rf68---definir-limite-de-calorias-por-refeicao)
+- [RF21](Requisitos#rf21---registrar-consumo-calórico-diário)
+- [RF68](Requisitos#rf68---definir-limite-de-calorias-por-refeição)
 
-## US6 - Adicionar e visualizar fotos das refeições
+## US-023 - Adicionar e visualizar fotos das refeições
 
 Como usuário,
 quero adicionar fotos às refeições e visualizá-las no histórico,
@@ -409,11 +450,11 @@ para manter um registro visual do meu diário alimentar.
 - o usuário deve poder navegar pelas fotos em formato de carrossel com gestos de deslize
 
 **Requisitos Relacionados**
-- [RF50](Requisitos#rf50---adicionar-fotos-as-refeicoes)
+- [RF50](Requisitos#rf50---adicionar-fotos-às-refeições)
 - [RF51](Requisitos#rf51---comprimir-imagens)
-- [RF52](Requisitos#rf52---exibir-fotos-das-refeicoes-em-carrossel)
+- [RF52](Requisitos#rf52---exibir-fotos-das-refeições-em-carrossel)
 
-## US7 - Definir perfil nutricional
+## US-024 - Definir perfil nutricional
 
 Como usuário,
 quero definir e editar meu perfil nutricional,
@@ -433,7 +474,7 @@ para receber funcionalidades alimentares compatíveis com meus objetivos e prefe
 
 # Receitas
 
-## US1 - Cadastrar receitas próprias
+## US-025 - Cadastrar receitas próprias
 
 Como usuário,
 quero cadastrar minhas próprias receitas,
@@ -447,9 +488,9 @@ para manter receitas pessoais disponíveis no aplicativo.
 - a receita deve ser persistida no servidor
 
 **Requisitos Relacionados**
-- [RF22](Requisitos#rf22---adicionar-receitas-proprias)
+- [RF22](Requisitos#rf22---adicionar-receitas-próprias)
 
-## US2 - Compartilhar receitas
+## US-026 - Compartilhar receitas
 
 Como usuário,
 quero compartilhar minhas receitas com outros usuários,
@@ -464,7 +505,7 @@ para facilitar a troca de receitas.
 **Requisitos Relacionados**
 - [RF23](Requisitos#rf23---compartilhar-receitas)
 
-## US3 - Receber recomendações de receitas
+## US-027 - Receber recomendações de receitas
 
 Como usuário,
 quero visualizar receitas recomendadas de acordo com meu perfil nutricional,
@@ -480,7 +521,7 @@ para encontrar opções compatíveis com minhas metas e preferências.
 **Requisitos Relacionados**
 - [RF24](Requisitos#rf24---recomendar-receitas)
 
-## US4 - Avaliar receitas
+## US-028 - Avaliar receitas
 
 Como usuário,
 quero avaliar receitas que experimentei,
@@ -498,7 +539,7 @@ para registrar minha opinião sobre as receitas.
 
 # Atividades Físicas e Treinos
 
-## US1 - Registrar e gerenciar atividades físicas
+## US-029 - Registrar e gerenciar atividades físicas
 
 Como usuário,
 quero registrar, editar e excluir minhas atividades físicas,
@@ -514,16 +555,16 @@ para acompanhar os exercícios que realizo.
 - adições, alterações e exclusões devem atualizar estatísticas e interface relacionadas
 
 **Requisitos Relacionados**
-- [RF12](Requisitos#rf12---registrar-atividades-fisicas)
+- [RF12](Requisitos#rf12---registrar-atividades-físicas)
 - [RF61](Requisitos#rf61---editar-ou-excluir-registros)
 
-## US2 - Rastrear atividade ao ar livre
+## US-030 - Rastrear atividade ao ar livre
 
 Como usuário,
 quero rastrear uma atividade ao ar livre com GPS, mapa e controles de pausa,
 para acompanhar com precisão o trajeto e o desempenho da atividade.
 
-**Prioridade: Baixa**
+**Prioridade: Alta**
 
 **Critérios de Aceitação**
 - o GPS deve coletar localização, rota e distância percorrida
@@ -532,13 +573,16 @@ para acompanhar com precisão o trajeto e o desempenho da atividade.
 - durante a pausa, tempo, distância acumulada e dados já coletados devem ser preservados
 - para corridas, o sistema deve calcular o ritmo médio em minutos por quilômetro a partir de distância e tempo
 
+**Dependências**
+- US-029 - Registrar e gerenciar atividades físicas
+
 **Requisitos Relacionados**
 - [RF13](Requisitos#rf13---rastrear-atividade-por-gps)
 - [RF14](Requisitos#rf14---exibir-rota-da-atividade-no-mapa)
-- [RF15](Requisitos#rf15---pausar-e-retomar-atividade-fisica)
-- [RF62](Requisitos#rf62---calcular-ritmo-medio-de-corrida)
+- [RF15](Requisitos#rf15---pausar-e-retomar-atividade-física)
+- [RF62](Requisitos#rf62---calcular-ritmo-médio-de-corrida)
 
-## US3 - Consultar histórico e estatísticas de atividades
+## US-031 - Consultar histórico e estatísticas de atividades
 
 Como usuário,
 quero consultar meu histórico e minhas estatísticas de atividades,
@@ -555,12 +599,12 @@ para acompanhar minha evolução física ao longo do tempo.
 - a tendência de passos deve ser indicada visualmente por uma seta para cima ou para baixo
 
 **Requisitos Relacionados**
-- [RF16](Requisitos#rf16---exibir-historico-de-atividades-fisicas)
-- [RF17](Requisitos#rf17---exibir-estatisticas-de-atividades)
+- [RF16](Requisitos#rf16---exibir-histórico-de-atividades-físicas)
+- [RF17](Requisitos#rf17---exibir-estatísticas-de-atividades)
 - [RF53](Requisitos#rf53---buscar-registros-por-data)
-- [RF54](Requisitos#rf54---calcular-tendencia-de-passos)
+- [RF54](Requisitos#rf54---calcular-tendência-de-passos)
 
-## US4 - Acompanhar frequência cardíaca nas atividades
+## US-032 - Acompanhar frequência cardíaca nas atividades
 
 Como usuário,
 quero registrar minha frequência cardíaca e visualizar a média durante atividades físicas,
@@ -574,10 +618,10 @@ para acompanhar meu esforço durante os exercícios.
 - o sistema deve exibir a frequência cardíaca média da atividade
 
 **Requisitos Relacionados**
-- [RF33](Requisitos#rf33---registrar-frequencia-cardiaca)
-- [RF80](Requisitos#rf80---exibir-frequencia-cardiaca-media-da-atividade)
+- [RF33](Requisitos#rf33---registrar-frequência-cardíaca)
+- [RF80](Requisitos#rf80---exibir-frequência-cardíaca-média-da-atividade)
 
-## US5 - Realizar treino guiado de alta intensidade
+## US-033 - Realizar treino guiado de alta intensidade
 
 Como usuário,
 quero utilizar um treino guiado de alta intensidade,
@@ -593,7 +637,7 @@ para seguir corretamente os períodos de esforço e descanso.
 **Requisitos Relacionados**
 - [RF48](Requisitos#rf48---oferecer-treino-guiado-de-alta-intensidade)
 
-## US6 - Criar plano semanal de treino e receber lembretes
+## US-034 - Criar plano semanal de treino e receber lembretes
 
 Como usuário,
 quero criar um plano semanal de treino e receber lembretes nos dias planejados,
@@ -609,9 +653,9 @@ para seguir minha rotina de exercícios.
 
 **Requisitos Relacionados**
 - [RF63](Requisitos#rf63---criar-planos-de-treino-semanais)
-- [RF11](Requisitos#rf11---exibir-notificacoes-push-locais)
+- [RF11](Requisitos#rf11---exibir-notificações-push-locais)
 
-## US7 - Definir meta diária de passos e receber alerta de proximidade
+## US-035 - Definir meta diária de passos e receber alerta de proximidade
 
 Como usuário,
 quero definir uma meta diária de passos e ser avisado quando estiver perto de alcançá-la,
@@ -622,14 +666,14 @@ para me motivar a atingir meu objetivo diário de atividade.
 **Critérios de Aceitação**
 - o usuário deve poder definir uma meta diária de passos
 - a meta deve ser persistida no perfil do usuário
-- o sistema deve verificar a proximidade da meta
-- quando o usuário estiver próximo da meta, deve ser exibida uma mensagem motivacional
+- o sistema deve considerar que o usuário está próximo da meta ao atingir 90% da quantidade diária de passos definida
+- ao atingir 90% da meta, deve ser exibida uma mensagem motivacional uma única vez no dia
 
 **Requisitos Relacionados**
 - [RF9](Requisitos#rf9---definir-metas-pessoais)
 - [RF64](Requisitos#rf64---alertar-proximidade-da-meta-de-passos)
 
-## US8 - Configurar privacidade das atividades
+## US-036 - Configurar privacidade das atividades
 
 Como usuário,
 quero definir quem pode visualizar minhas atividades físicas,
@@ -649,7 +693,7 @@ para controlar a exposição dos meus dados de atividade.
 
 # Peso e Evolução Corporal
 
-## US1 - Calcular IMC
+## US-037 - Calcular IMC
 
 Como usuário,
 quero calcular meu índice de massa corporal,
@@ -664,7 +708,7 @@ para entender minha classificação de IMC a partir de peso e altura.
 **Requisitos Relacionados**
 - [RF8](Requisitos#rf8---calculadora-de-imc)
 
-## US2 - Definir meta de peso e visualizar previsão
+## US-038 - Definir meta de peso e visualizar previsão
 
 Como usuário,
 quero definir uma meta de peso e visualizar uma estimativa de tempo para atingi-la,
@@ -682,7 +726,7 @@ para acompanhar meu objetivo de evolução corporal.
 - [RF9](Requisitos#rf9---definir-metas-pessoais)
 - [RF72](Requisitos#rf72---estimar-tempo-para-atingir-meta-de-peso)
 
-## US3 - Acompanhar evolução do peso
+## US-039 - Acompanhar evolução do peso
 
 Como usuário,
 quero visualizar minha evolução de peso e compará-la com semanas anteriores,
@@ -696,16 +740,16 @@ para entender como meu peso está mudando ao longo do tempo.
 - a comparação deve poder ser exibida em gráfico de barras e valores lado a lado
 
 **Requisitos Relacionados**
-- [RF10](Requisitos#rf10---exibir-grafico-de-evolucao-do-peso)
+- [RF10](Requisitos#rf10---exibir-gráfico-de-evolução-do-peso)
 - [RF38](Requisitos#rf38---comparar-dados-com-semanas-anteriores)
 
-## US4 - Calcular gasto calórico basal
+## US-040 - Calcular gasto calórico basal
 
 Como usuário,
 quero visualizar meu gasto calórico basal,
 para usar essa informação no acompanhamento das minhas metas.
 
-**Prioridade: Alta**
+**Prioridade: Média**
 
 **Critérios de Aceitação**
 - o cálculo deve utilizar a equação de Harris-Benedict
@@ -713,9 +757,9 @@ para usar essa informação no acompanhamento das minhas metas.
 - o resultado deve ser exibido na tela de metas
 
 **Requisitos Relacionados**
-- [RF44](Requisitos#rf44---calcular-gasto-calorico-basal)
+- [RF44](Requisitos#rf44---calcular-gasto-calórico-basal)
 
-## US5 - Visualizar balanço energético
+## US-041 - Visualizar balanço energético
 
 Como usuário,
 quero visualizar a relação entre calorias consumidas e calorias gastas,
@@ -728,9 +772,9 @@ para acompanhar meu balanço energético ao longo dos dias.
 - o gráfico deve relacionar calorias consumidas, calorias gastas e dias registrados
 
 **Requisitos Relacionados**
-- [RF46](Requisitos#rf46---exibir-grafico-de-balanco-energetico)
+- [RF46](Requisitos#rf46---exibir-gráfico-de-balanço-energético)
 
-## US6 - Receber lembrete semanal de pesagem
+## US-042 - Receber lembrete semanal de pesagem
 
 Como usuário,
 quero configurar um lembrete semanal para me pesar,
@@ -746,7 +790,7 @@ para manter meu acompanhamento de peso atualizado.
 **Requisitos Relacionados**
 - [RF79](Requisitos#rf79---criar-lembrete-semanal-de-pesagem)
 
-## US7 - Comparar fotos de antes e depois
+## US-043 - Comparar fotos de antes e depois
 
 Como usuário,
 quero adicionar e comparar fotos de antes e depois,
@@ -755,7 +799,7 @@ para acompanhar visualmente minha transformação física.
 **Prioridade: Baixa**
 
 **Critérios de Aceitação**
-- as fotos devem ser armazenadas em área segura do perfil
+- as fotos devem ser armazenadas no diretório privado do aplicativo, sem acesso público por outros aplicativos
 - o usuário deve poder armazenar fotos de antes e de depois
 - o sistema deve permitir comparação visual entre as fotos
 
@@ -764,7 +808,7 @@ para acompanhar visualmente minha transformação física.
 
 # Saúde e Bem-estar
 
-## US1 - Realizar exercício de respiração guiada
+## US-044 - Realizar exercício de respiração guiada
 
 Como usuário,
 quero realizar um exercício diário de respiração profunda guiada,
@@ -778,9 +822,9 @@ para incorporar uma prática curta de bem-estar à minha rotina.
 - o usuário deve receber lembrete diário para realizar o exercício
 
 **Requisitos Relacionados**
-- [RF34](Requisitos#rf34---exercicio-de-respiracao-guiada)
+- [RF34](Requisitos#rf34---exercício-de-respiração-guiada)
 
-## US2 - Avaliar qualidade do sono
+## US-045 - Avaliar qualidade do sono
 
 Como usuário,
 quero registrar minhas horas de sono e receber uma avaliação,
@@ -796,7 +840,7 @@ para acompanhar a qualidade do meu descanso.
 **Requisitos Relacionados**
 - [RF35](Requisitos#rf35---avaliar-qualidade-do-sono)
 
-## US3 - Criar lembretes de medicação
+## US-046 - Criar lembretes de medicação
 
 Como usuário,
 quero cadastrar lembretes para meus medicamentos,
@@ -809,9 +853,9 @@ para não esquecer os horários programados.
 - o sistema deve enviar notificações locais nos horários programados
 
 **Requisitos Relacionados**
-- [RF36](Requisitos#rf36---criar-lembretes-de-medicacao)
+- [RF36](Requisitos#rf36---criar-lembretes-de-medicação)
 
-## US4 - Manter diário de humor e sintomas
+## US-047 - Manter diário de humor e sintomas
 
 Como usuário,
 quero registrar meu humor e sintomas apresentados durante o dia,
@@ -826,10 +870,10 @@ para acompanhar meu bem-estar e possíveis padrões.
 - os sintomas devem poder ser associados a alimentos e atividades
 
 **Requisitos Relacionados**
-- [RF45](Requisitos#rf45---registrar-humor-diario)
-- [RF76](Requisitos#rf76---registrar-sintomas-diarios)
+- [RF45](Requisitos#rf45---registrar-humor-diário)
+- [RF76](Requisitos#rf76---registrar-sintomas-diários)
 
-## US5 - Configurar jejum intermitente
+## US-048 - Configurar jejum intermitente
 
 Como usuário,
 quero definir um período de jejum intermitente,
@@ -845,7 +889,7 @@ para acompanhar o tempo restante do meu período de jejum.
 **Requisitos Relacionados**
 - [RF47](Requisitos#rf47---configurar-jejum-intermitente)
 
-## US6 - Registrar oxigenação no sangue
+## US-049 - Registrar oxigenação no sangue
 
 Como usuário,
 quero registrar minha oxigenação no sangue e acompanhar tendências,
@@ -860,9 +904,9 @@ para manter um histórico das minhas medições.
 - o sistema deve exibir tendências das medições
 
 **Requisitos Relacionados**
-- [RF49](Requisitos#rf49---registrar-oxigenacao-no-sangue)
+- [RF49](Requisitos#rf49---registrar-oxigenação-no-sangue)
 
-## US7 - Registrar pressão arterial
+## US-050 - Registrar pressão arterial
 
 Como usuário,
 quero registrar e acompanhar minha pressão arterial,
@@ -876,9 +920,9 @@ para manter um histórico das minhas medições.
 - as medições devem poder ser visualizadas em gráfico de linha
 
 **Requisitos Relacionados**
-- [RF75](Requisitos#rf75---registrar-pressao-arterial)
+- [RF75](Requisitos#rf75---registrar-pressão-arterial)
 
-## US8 - Gerenciar documentos e resumo para o médico
+## US-051 - Gerenciar documentos e resumo para o médico
 
 Como usuário,
 quero anexar documentos médicos e compartilhar um resumo diário das minhas métricas,
@@ -893,10 +937,10 @@ para organizar informações de saúde que posso levar ou enviar ao meu médico.
 - o resumo deve poder ser compartilhado por e-mail ou mensagem
 
 **Requisitos Relacionados**
-- [RF59](Requisitos#rf59---anexar-documentos-medicos)
-- [RF65](Requisitos#rf65---compartilhar-resumo-diario-com-medico)
+- [RF59](Requisitos#rf59---anexar-documentos-médicos)
+- [RF65](Requisitos#rf65---compartilhar-resumo-diário-com-médico)
 
-## US9 - Ativar modo de foco
+## US-052 - Ativar modo de foco
 
 Como usuário,
 quero ativar um modo de foco durante exercícios ou meditação,
@@ -913,7 +957,7 @@ para evitar distrações durante atividades de concentração.
 
 # Notificações e Lembretes
 
-## US1 - Suspender notificações temporariamente
+## US-053 - Suspender notificações temporariamente
 
 Como usuário,
 quero suspender temporariamente as notificações do aplicativo,
@@ -927,11 +971,11 @@ para ficar sem interrupções sem perder meus agendamentos futuros.
 - a suspensão deve apenas suprimir temporariamente as notificações
 
 **Requisitos Relacionados**
-- [RF55](Requisitos#rf55---desativar-notificacoes-temporariamente)
+- [RF55](Requisitos#rf55---desativar-notificações-temporariamente)
 
 # Progresso, Histórico e Relatórios
 
-## US1 - Visualizar painel geral de progresso
+## US-054 - Visualizar painel geral de progresso
 
 Como usuário,
 quero visualizar meu progresso geral em relação às metas,
@@ -947,7 +991,7 @@ para acompanhar diferentes objetivos em um único painel.
 **Requisitos Relacionados**
 - [RF32](Requisitos#rf32---exibir-painel-de-progresso)
 
-## US2 - Visualizar linha do tempo de registros
+## US-055 - Visualizar linha do tempo de registros
 
 Como usuário,
 quero visualizar uma linha do tempo com meus registros de saúde,
@@ -962,7 +1006,7 @@ para consultar diferentes tipos de registros em ordem cronológica.
 **Requisitos Relacionados**
 - [RF60](Requisitos#rf60---exibir-linha-do-tempo)
 
-## US3 - Exportar dados de saúde em CSV
+## US-056 - Exportar dados de saúde em CSV
 
 Como usuário,
 quero exportar meus dados de saúde em formato CSV,
@@ -976,9 +1020,9 @@ para usar meus dados fora do aplicativo.
 - o usuário deve poder enviar o arquivo por e-mail
 
 **Requisitos Relacionados**
-- [RF27](Requisitos#rf27---exportar-dados-de-saude-em-csv)
+- [RF27](Requisitos#rf27---exportar-dados-de-saúde-em-csv)
 
-## US4 - Gerar relatório semanal em PDF
+## US-057 - Gerar relatório semanal em PDF
 
 Como usuário,
 quero gerar um relatório semanal em PDF,
@@ -987,14 +1031,14 @@ para consultar e compartilhar um resumo das métricas registradas na semana.
 **Prioridade: Média**
 
 **Critérios de Aceitação**
-- o relatório deve conter as métricas registradas pelo usuário
+- o relatório deve conter água, passos, peso, calorias consumidas, calorias gastas e atividades registradas na semana
 - o relatório deve ser gerado em formato PDF
 - o usuário deve poder compartilhar o arquivo pelo Android
 
 **Requisitos Relacionados**
-- [RF37](Requisitos#rf37---gerar-relatorio-semanal-em-pdf)
+- [RF37](Requisitos#rf37---gerar-relatório-semanal-em-pdf)
 
-## US5 - Gerar relatório mensal de progresso
+## US-058 - Gerar relatório mensal de progresso
 
 Como usuário,
 quero gerar um relatório mensal do meu progresso,
@@ -1003,16 +1047,16 @@ para entender meus resultados e pontos de melhoria no mês.
 **Prioridade: Média**
 
 **Critérios de Aceitação**
-- o relatório deve conter as principais métricas do usuário
+- o relatório deve conter água, passos, peso, calorias consumidas, calorias gastas e atividades registradas no mês
 - o relatório deve incluir um resumo textual
 - o relatório deve apresentar pontos positivos e áreas de melhoria
 
 **Requisitos Relacionados**
-- [RF81](Requisitos#rf81---gerar-relatorio-mensal-de-progresso)
+- [RF81](Requisitos#rf81---gerar-relatório-mensal-de-progresso)
 
 # Social e Gamificação
 
-## US1 - Desbloquear conquistas
+## US-059 - Desbloquear conquistas
 
 Como usuário,
 quero receber conquistas quando atingir marcos no aplicativo,
@@ -1028,7 +1072,7 @@ para acompanhar meu progresso de forma motivadora.
 **Requisitos Relacionados**
 - [RF39](Requisitos#rf39---sistema-de-conquistas)
 
-## US2 - Compartilhar conquistas
+## US-060 - Compartilhar conquistas
 
 Como usuário,
 quero compartilhar minhas conquistas em redes sociais,
@@ -1044,7 +1088,7 @@ para divulgar marcos que alcancei.
 **Requisitos Relacionados**
 - [RF40](Requisitos#rf40---compartilhar-conquistas)
 
-## US3 - Adicionar e gerenciar amigos
+## US-061 - Adicionar e gerenciar amigos
 
 Como usuário,
 quero adicionar usuários como amigos e gerenciar minha lista de amizades,
@@ -1064,7 +1108,7 @@ para controlar com quem compartilho e comparo meu progresso.
 - [RF69](Requisitos#rf69---gerar-qr-code-do-perfil)
 - [RF89](Requisitos#rf89---gerenciar-amigos)
 
-## US4 - Visualizar progresso dos amigos
+## US-062 - Visualizar progresso dos amigos
 
 Como usuário,
 quero visualizar minha lista de amigos e o progresso compartilhado por eles,
@@ -1079,7 +1123,7 @@ para acompanhar o desempenho das pessoas com quem me conectei.
 **Requisitos Relacionados**
 - [RF70](Requisitos#rf70---exibir-lista-de-amigos)
 
-## US5 - Interagir com atividades públicas de amigos
+## US-063 - Interagir com atividades públicas de amigos
 
 Como usuário,
 quero curtir e comentar atividades públicas dos meus amigos,
@@ -1098,7 +1142,7 @@ para interagir com o progresso compartilhado por eles.
 
 # Sincronização, Offline, Backup e Exportação
 
-## US1 - Sincronizar dados entre dispositivos
+## US-064 - Sincronizar dados entre dispositivos
 
 Como usuário,
 quero manter meus dados sincronizados entre diferentes dispositivos,
@@ -1108,18 +1152,19 @@ para acessar informações atualizadas usando a mesma conta.
 
 **Critérios de Aceitação**
 - alterações realizadas em um dispositivo devem ser refletidas nos demais
-- o sistema deve resolver conflitos de sincronização
+- alterações em registros diferentes devem ser combinadas sem perda de dados
+- quando o mesmo registro for alterado em mais de um dispositivo, deve prevalecer a versão com o `updatedAt` mais recente registrado pelo servidor
 
 **Requisitos Relacionados**
 - [RF41](Requisitos#rf41---sincronizar-dados-entre-dispositivos)
 
-## US2 - Usar o aplicativo em modo offline
+## US-065 - Usar o aplicativo em modo offline
 
 Como usuário,
 quero consultar dados sincronizados e registrar novas informações mesmo sem internet,
 para continuar utilizando o aplicativo durante falhas de conexão.
 
-**Prioridade: Média**
+**Prioridade: Alta**
 
 **Critérios de Aceitação**
 - o usuário deve poder visualizar registros previamente sincronizados
@@ -1129,7 +1174,7 @@ para continuar utilizando o aplicativo durante falhas de conexão.
 **Requisitos Relacionados**
 - [RF66](Requisitos#rf66---operar-em-modo-offline)
 
-## US3 - Sincronizar dados periodicamente
+## US-066 - Sincronizar dados periodicamente
 
 Como usuário,
 quero ter meus dados sincronizados automaticamente em segundo plano,
@@ -1144,7 +1189,7 @@ para reduzir a necessidade de sincronização manual.
 **Requisitos Relacionados**
 - [RF83](Requisitos#rf83---sincronizar-dados-periodicamente)
 
-## US4 - Exportar e importar configurações
+## US-067 - Exportar e importar configurações
 
 Como usuário,
 quero exportar e importar minhas configurações do aplicativo,
@@ -1158,13 +1203,13 @@ para reutilizar metas e lembretes em outra instalação.
 - o sistema deve permitir importar novamente as configurações exportadas
 
 **Requisitos Relacionados**
-- [RF43](Requisitos#rf43---exportar-e-importar-configuracoes)
+- [RF43](Requisitos#rf43---exportar-e-importar-configurações)
 
-## US5 - Exportar backup completo
+## US-068 - Exportar backup completo
 
 Como usuário,
 quero exportar um backup completo dos meus dados em JSON,
-para manter uma cópia recuperável das minhas informações.
+para manter uma cópia pessoal das minhas informações.
 
 **Prioridade: Média**
 
@@ -1175,7 +1220,7 @@ para manter uma cópia recuperável das minhas informações.
 **Requisitos Relacionados**
 - [RF84](Requisitos#rf84---exportar-backup-completo-em-json)
 
-## US6 - Limpar registros antigos
+## US-069 - Limpar registros antigos
 
 Como usuário,
 quero autorizar a limpeza de registros com mais de um ano,
@@ -1192,7 +1237,7 @@ para manter meus dados antigos sob controle.
 
 # Experiência e Personalização do Aplicativo
 
-## US1 - Utilizar modo escuro
+## US-070 - Utilizar modo escuro
 
 Como usuário,
 quero utilizar o modo escuro conforme a configuração do meu dispositivo,
@@ -1206,7 +1251,7 @@ para manter a aparência do aplicativo consistente com o Android.
 **Requisitos Relacionados**
 - [RF26](Requisitos#rf26---utilizar-modo-escuro)
 
-## US2 - Alterar unidades de medida
+## US-071 - Alterar unidades de medida
 
 Como usuário,
 quero alternar entre os sistemas métrico e imperial,
@@ -1221,7 +1266,7 @@ para visualizar as medidas no padrão que prefiro.
 **Requisitos Relacionados**
 - [RF42](Requisitos#rf42---alterar-unidades-de-medida)
 
-## US3 - Visualizar ajuda e tutorial
+## US-072 - Visualizar ajuda e tutorial
 
 Como usuário,
 quero acessar ajuda e um tutorial interativo das principais funcionalidades,
@@ -1237,7 +1282,7 @@ para entender como utilizar o aplicativo.
 **Requisitos Relacionados**
 - [RF56](Requisitos#rf56---exibir-ajuda-e-tutorial)
 
-## US4 - Personalizar cor do tema
+## US-073 - Personalizar cor do tema
 
 Como usuário,
 quero escolher a cor principal do aplicativo,
