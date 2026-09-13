@@ -6,6 +6,7 @@
 - RF9 – Definir metas pessoais
 - RF11 – Exibir notificações push locais
 - RF32 – Exibir painel de progresso
+- RF61 – Editar ou excluir registros
 - RF74 – Exibir resumo diário na tela inicial
 - RF78 – Calcular necessidade de hidratação
 
