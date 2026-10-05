@@ -33,6 +33,10 @@ Desenvolver um aplicativo mobile para rastreamento de atividades físicas, monit
 | [US-054](Backlog#us-054---visualizar-painel-geral-de-progresso)              | Progresso, Histórico e Relatórios           | Alta       | Visualizar painel geral de progresso              | Como usuário, quero visualizar meu progresso geral em relação às metas, para acompanhar diferentes objetivos em um único painel.                                      | 1      |
 | [US-065](Backlog#us-065---usar-o-aplicativo-em-modo-offline)                 | Sincronização, Offline, Backup e Exportação | Alta       | Usar o aplicativo em modo offline                 | Como usuário, quero consultar dados sincronizados e registrar novas informações mesmo sem internet, para continuar utilizando o aplicativo durante falhas de conexão. | 1      |
 
+### Ressalvas das correções da Sprint 1
+
+Decisão de 03/10/2026: suporte mínimo Android API 24+, seguindo a plataforma atual do projeto. A proteção de `main` fica fora destas correções. RNF2 (RAM ≤ 50 MB) está adiado para uma sprint futura; seu limite permanece e não está aprovado nesta entrega. As demais correções e validações devem possuir evidência da versão final.
+
 ## Sprint 2
 
 | Código                                                                                   | Épico                                       | Prioridade | Nome                                                          | Descrição                                                                                                                                                                              | Sprint |
@@ -93,3 +97,11 @@ Desenvolver um aplicativo mobile para rastreamento de atividades físicas, monit
 | [US-070](Backlog#us-070---utilizar-modo-escuro)                         | Experiência e Personalização do Aplicativo  | Baixa      | Utilizar modo escuro                         | Como usuário, quero utilizar o modo escuro conforme a configuração do meu dispositivo, para manter a aparência do aplicativo consistente com o Android.       | 3      |
 | [US-072](Backlog#us-072---visualizar-ajuda-e-tutorial)                  | Experiência e Personalização do Aplicativo  | Baixa      | Visualizar ajuda e tutorial                  | Como usuário, quero acessar ajuda e um tutorial interativo das principais funcionalidades, para entender como utilizar o aplicativo.                          | 3      |
 | [US-073](Backlog#us-073---personalizar-cor-do-tema)                     | Experiência e Personalização do Aplicativo  | Baixa      | Personalizar cor do tema                     | Como usuário, quero escolher a cor principal do aplicativo, para personalizar a aparência da interface.                                                       | 3      |
+
+## Retestes das correções da Sprint 1 — 04/10/2026
+
+[Roteiro de apresentação da Sprint 1](Roteiro-Apresentacao-Sprint-1.md): demonstração de 20 minutos, falas sugeridas e explicação dos fluxos e da arquitetura.
+
+A paginação, a foto offline, o nascimento no fuso do aparelho e o indicador de tendência foram corrigidos. A documentação considera Android API 24+. A [matriz de 89 critérios](/home/rafael/Documentos/github/VitalisTrack/docs/qa/matriz-sprint-1.md) e o [relatório das correções](/home/rafael/Documentos/github/VitalisTrack/docs/qa/correcoes-sprint-1-2026-10-04.md) distinguem testes da versão final e verificações ainda pendentes.
+
+Proteção de `main` permanece excluída, sem alteração. RAM acima de 50 MB permanece adiada para outra sprint, sem otimização e sem declaração de atendimento. Ensaio real de 24 horas offline, rede estável 4G+ e aprovação integral Material/TalkBack/API 24–36 não são presumidos a partir de evidências antigas.

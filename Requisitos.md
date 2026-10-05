@@ -1487,11 +1487,11 @@ O tempo de resposta das operações de leitura e escrita no servidor Node.js nã
 
 ## RNF9 - Compatibilidade com Android
 
-O aplicativo deve ser compatível com versões do Android a partir da API 23.
+O aplicativo deve ser compatível com versões do Android a partir da API 24.
 
 **Compatibilidade:**
 
-* Android API 23 / Android 6.0
+* Android API 24 / Android 7.0
 * versões posteriores até a versão mais recente
 
 > Este requisito ensina a lidar com compatibilidade entre versões, permissões e recursos específicos de diferentes APIs do Android.

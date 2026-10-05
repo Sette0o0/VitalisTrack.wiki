@@ -12,7 +12,7 @@ As prioridades seguem o critério de MVP e dependências: Alta identifica fluxos
 - [RNF6](Requisitos#rnf6---capacidade-de-registros): aplicável à US-031; listagens e buscas de atividades devem manter o comportamento esperado com 1.000 registros por usuário, utilizando paginação ou virtualização quando necessário
 - [RNF7](Requisitos#rnf7---taxa-de-falhas): aplicável à US-019, US-064, US-065 e US-066; uma execução de 1.000 operações de sincronização concorrente e registros simultâneos deve apresentar menos de 10 falhas
 - [RNF8](Requisitos#rnf8---tempo-de-resposta-do-servidor): aplicável às histórias que leem ou escrevem no servidor; requisições ao servidor não devem ultrapassar 2 segundos em rede estável 4g ou mais rápida
-- [RNF9](Requisitos#rnf9---compatibilidade-com-android): aplicável a todo o aplicativo; todos os fluxos devem funcionar a partir do Android API 23 até a versão mais recente suportada pelo projeto
+- [RNF9](Requisitos#rnf9---compatibilidade-com-android): aplicável a todo o aplicativo; todos os fluxos devem funcionar a partir do Android API 24 até a versão mais recente suportada pelo projeto
 - [RNF10](Requisitos#rnf10---cobertura-de-testes): aplicável às histórias com lógica de negócio; o relatório deve demonstrar cobertura mínima de 70% das linhas de lógica de negócio
 
 # Água

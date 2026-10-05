@@ -190,6 +190,6 @@ A aplicacao deve ter uma taxa de falhas inferior a 1% em testes de estresse, sim
 
 O tempo de resposta para qualquer operacao de leitura ou escrita no servidor Node.js nao deve exceder 2 segundos em condicoes normais de rede, garantindo uma experiencia responsiva. Este requisito aborda a otimizacao de endpoints e a utilizacao de indices de banco de dados para acelerar consultas.
 
-O aplicativo deve ser compativel com as versoes do Android a partir da API 23 (Android 6.0) ate a versao mais recente, garantindo ampla cobertura de dispositivos no mercado. Este requisito ensina a lidar com compatibilidade de versoes, permissoes e recursos especificos de cada API.
+O aplicativo deve ser compativel com as versoes do Android a partir da API 24 (Android 7.0) ate a versao mais recente, garantindo ampla cobertura de dispositivos no mercado. Este requisito ensina a lidar com compatibilidade de versoes, permissoes e recursos especificos de cada API.
 
 A base de codigo deve ter uma cobertura de testes unitarios de pelo menos 70% para as funcoes de logica de negocio, utilizando frameworks como Jest e React Native Testing Library. Este requisito e essencial para aprender a escrever testes automatizados, garantindo a confiabilidade e a manutencao do software a longo prazo.
