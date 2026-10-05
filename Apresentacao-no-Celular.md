@@ -2,6 +2,69 @@
 
 A apresentação usa o **celular físico conectado por USB**. O scrcpy exibe a tela do Android em uma janela do computador; você faz os toques no próprio celular. O APK utilizado é o **VitalisTrack QA**, separado do aplicativo anterior.
 
+## Começar do zero neste computador
+
+O computador já tem Node 24, pnpm 11, Java 17, Android SDK, Docker e scrcpy preparados. Os comandos abaixo usam o banco de QA existente, porta 55432, e o mesmo pacote `com.vitalistrack.qa` instalado no celular ARM64. O banco e as contas existentes são reutilizados. O Docker deve estar iniciado.
+
+**1. Terminal do servidor:**
+
+```bash
+bash /home/rafael/Documentos/github/VitalisTrack.wiki/iniciar-servidor-celular.sh
+```
+
+O [script do servidor](iniciar-servidor-celular.sh) inicia o PostgreSQL de QA, aguarda sua disponibilidade, instala as dependências, gera o cliente Prisma, aplica migrações existentes e inicia a API em `127.0.0.1:3012`. Se a API já estiver pronta, informa isso e encerra sem abrir outro processo. Quando iniciar a API, mantenha o terminal aberto.
+
+Em outro terminal, confira:
+
+```bash
+curl --fail http://127.0.0.1:3012/ready
+```
+
+Só prossiga para os fluxos online quando retornar HTTP 200. A rota `/ready` também verifica o banco.
+
+**2. Terminal do build, quando quiser gerar um APK atualizado:**
+
+```bash
+bash /home/rafael/Documentos/github/VitalisTrack.wiki/build-celular.sh
+```
+
+O [script do build](build-celular.sh) gera o projeto Android, compila um APK release ARM64 com o JavaScript incluído e imprime o caminho do arquivo e o comando de instalação. Use o comando `adb -d install -r ...` impresso ao final. O pacote de QA mantém a mesma identidade, e `-r` atualiza a instalação conservando seus dados. Os arquivos temporariamente ajustados para o pacote de QA são restaurados ao sair do script. A compilação pode levar vários minutos.
+
+Se quiser apenas repetir a apresentação com a versão já testada, use o APK existente:
+
+```bash
+/var/android-sdk/platform-tools/adb -d install -r /home/rafael/Documentos/github/VitalisTrack/artifacts/android/vitalis-sprint1-qa-1.0.0-10fe589f-arm64.apk
+```
+
+O APK existente já está instalado; reinstalá-lo é opcional. Uma nova compilação gera uma nova versão por hash e não herda automaticamente as evidências de QA do APK anterior. Este fluxo usa a assinatura local de desenvolvimento existente para a demonstração.
+
+**3. Conectar e espelhar:** desbloqueie o celular, conecte o USB e autorize a depuração, se solicitado.
+
+```bash
+/var/android-sdk/platform-tools/adb devices
+bash /home/rafael/Documentos/github/VitalisTrack.wiki/espelhar-celular.sh
+```
+
+O aparelho deve aparecer como `device`. O script liga a porta 3011 do celular à porta 3012 do computador e abre o app de QA e o espelhamento. Essa ponte também permite que as fotos servidas pela API sejam carregadas. Mantenha o cabo e o servidor conectados durante os fluxos online; o APK release abre sem Metro. Refaça o espelhamento após reconectar o cabo para restabelecer a ponte.
+
+Entre com a conta de demonstração que já usava ou cadastre uma conta no app. Use F11 para tela cheia e faça os toques no próprio celular. Compartilhe a janela **VitalisTrack - Celular** no projetor ou na reunião.
+
+**4. Ao encerrar:** feche a janela de espelhamento e use Ctrl+C no terminal em que iniciou a API. O banco pode permanecer ligado para conservar o ambiente preparado.
+
+## Erros comuns ao iniciar
+
+- `unauthorized` no ADB: aceite a autorização de depuração no celular desbloqueado.
+- `No such container` ao iniciar o banco: o contêiner de QA está ausente; restaure o ambiente de QA antes de iniciar a API.
+- `EADDRINUSE` na porta 3012: há um processo nessa porta. Confira `curl --fail http://127.0.0.1:3012/ready`; se falhar, identifique o processo com `ss -ltnp 'sport = :3012'` e confira o terminal dele.
+- Erro interno ou falha ao sincronizar: confira `/ready`, o terminal do servidor e execute novamente o script de espelhamento para recriar a ponte USB.
+- Falha de assinatura ao instalar: conserve o app instalado e a chave local original; apagar o app apaga também seu cache e fila.
+
+Os três scripts foram executados em 05/10/2026. Foi reproduzido `Permission denied` ao executar diretamente o script do servidor: os arquivos estavam sem permissão de execução. Essa permissão foi corrigida tanto na wiki quanto nas cópias em `VitalisTrack/scripts/`. Agora também é possível executar `./scripts/iniciar-servidor-celular.sh`, `./scripts/build-celular.sh` e `./scripts/espelhar-celular.sh` a partir da raiz do projeto.
+
+O teste encontrou a API já em execução e confirmou `/ready` com HTTP 200; a inicialização de uma API parada não foi reexecutada neste teste. O build terminou com `BUILD SUCCESSFUL in 32s`, gerando `artifacts/android/vitalis-celular-qa-c5a7495f-arm64.apk`. A atualização por `adb -d install -r` terminou com `Success`, conservando os dados. Foram confirmados abertura do pacote de QA, ARM64, Android API mínima 24/target 36, ponte USB `tcp:3011 → tcp:3012` e janela **VitalisTrack - Celular** aberta. O teste valida esse fluxo de preparação; não substitui a matriz funcional completa da Sprint 1.
+
+Referências: [build local do Expo](https://docs.expo.dev/guides/local-app-production/), [CLI Expo](https://docs.expo.dev/more/expo-cli/) e [Android Debug Bridge](https://developer.android.com/tools/adb).
+
 ## Como apresentar
 
 1. Conectar o cabo USB e desbloquear o celular. Se o Android pedir autorização de depuração USB para este computador, confirmar no aparelho.
