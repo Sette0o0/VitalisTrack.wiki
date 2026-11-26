@@ -73,6 +73,8 @@ Decisão de 03/10/2026: suporte mínimo Android API 24+, seguindo a plataforma a
 
 ## Sprint 3
 
+[Planejamento da Sprint 3 em três blocos](Sprint-3): dois blocos de implementação com 11 histórias cada e um bloco de correção de erros e pendências das Sprints 1 e 2.
+
 | Código                                                                  | Épico                                       | Prioridade | Nome                                         | Descrição                                                                                                                                                     | Sprint |
 | ----------------------------------------------------------------------- | ------------------------------------------- | ---------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | [US-006](Backlog#us-006---visualizar-recomendação-de-hidratação-diária) | Água                                        | Baixa      | Visualizar recomendação de hidratação diária | Como usuário, quero visualizar a quantidade de água recomendada para mim por dia, para saber quanto devo consumir para me manter hidratado.                   | 3      |
