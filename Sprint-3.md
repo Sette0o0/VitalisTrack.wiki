@@ -1,6 +1,6 @@
 # Sprint 3 — Divisão em blocos
 
-Planejamento de 20/11/2026. Em 25/11/2026, os blocos **3.1 e 3.2 estão implementados localmente**, com aceite integral pendente. O próximo bloco é o **3.3**, de correções e regressão integrada.
+Planejamento de 20/11/2026. Em 28/11/2026, os blocos **3.1 e 3.2 estão implementados localmente** e o bloco **3.3 está em validação**. O aceite integral depende das verificações em andamento e das validações físicas adiadas.
 
 A Sprint 3 fica organizada em dois blocos de implementação e um bloco de correção de erros e pendências das Sprints 1 e 2. As 22 histórias mantêm a prioridade baixa e os critérios de aceitação do [Backlog](Backlog). A quantidade de histórias por bloco não representa uma estimativa de esforço.
 
@@ -62,15 +62,17 @@ Concluir as extensões de receitas e os recursos de interação entre usuários.
 
 ## Bloco 3.3 — Correção de erros e pendências das Sprints 1 e 2
 
+O [registro de implementação e validação do bloco 3.3](Sprint-3-Bloco-3) acompanha as correções, a regressão e o estado dos ensaios.
+
 Inventariar as pendências na versão que iniciar o bloco, reproduzir os defeitos, corrigir e registrar o reteste com evidência da versão final. O levantamento inicial abaixo utiliza os registros de QA disponíveis até 08/11/2026, com a correção antecipada de P01 atualizada após o bloco 3.1; ele deve ser reconciliado com eventuais correções posteriores antes da execução.
 
 | Item | Trabalho previsto | Situação registrada / condição de conclusão |
 | --- | --- | --- |
 | P01 — fila bloqueada por nascimento vazio | Manter na regressão a edição do perfil sem nascimento, recuperação da fila legada, novo registro, reinício e reconexão. | Correção antecipada no bloco 3.1 em 20/11/2026: payload omite nascimento ausente e migração preserva as operações existentes. Testes registrados em [implementação e validação do bloco 3.1](Sprint-3-Bloco-1). Reabrir se houver regressão. |
-| P03 — concordância nos relatórios | Corrigir singular/plural no resumo e conferir textos no app e nos PDFs aplicáveis. | Aberto, prioridade baixa. Validar zero, um e vários dias. |
-| P02 — inicialização da API compilada | Incluir a inicialização direta e em Docker na regressão da versão final. | Corrigido em 08/11/2026; reabrir somente se houver regressão. |
-| Sincronização e segundo plano | Retestar preservação de dados, isolamento de perfis, recuperação da fila e periodicidade natural no aparelho físico após encerramento do processo. | Execução natural aprovada em emuladores; no celular, envio/recebimento forçado comprovado e periodicidade natural sem aceite. |
-| Offline por 24 horas | Executar ensaio real completo com registros/fotos locais, reinício e sincronização após reconexão; registrar duração e integridade dos dados. | RNF3 pendente; relógio controlado e ensaios interrompidos não encerram a pendência. |
+| P03 — concordância nos relatórios | Corrigir singular/plural no resumo e conferir textos no app e nos PDFs aplicáveis. | Corrigido em 28/11/2026. Zero, um e vários dias cobertos nos testes, com confirmação do singular na tela e no PDF Android. |
+| P02 — inicialização da API compilada | Incluir a inicialização direta e em Docker na regressão da versão final. | Correção de 08/11/2026 retestada em 28/11/2026. API direta e em Docker aprovadas. |
+| Sincronização e segundo plano | Retestar preservação de dados, isolamento de perfis, recuperação da fila e periodicidade natural no aparelho físico após encerramento do processo. | Reteste espontâneo aprovado no API 24 com envio, recebimento persistido e fila vazia. No celular, o ensaio anterior comprovou envio e recebimento forçados. A periodicidade natural no celular segue pendente. |
+| Offline por 24 horas | Executar ensaio real completo com registros/fotos locais, reinício e sincronização após reconexão; registrar duração e integridade dos dados. | Ensaio em execução no API 36 desde 28/11/2026 às 14:08:58. A conclusão depende da continuidade por 24 horas e da conferência após reconectar. |
 | Rede e desempenho | Revalidar abertura a frio e latência da API em rede estável 4G ou superior, com condições e versão registradas; corrigir desvios reproduzidos. | Há medições aprovadas em escopos específicos; falta comprovação integral nas condições exigidas. |
 | Memória — RNF2 | Retomar a investigação de consumo e planejar/aplicar as correções sustentadas pelas medições; repetir o roteiro de uso ativo. | Limite de 50 MB permanece não atendido. A pendência anteriormente adiada é acompanhada neste bloco; qualquer impedimento deve ficar explícito, sem alterar o limite. |
 | Interface, acessibilidade e Android | Completar a matriz aplicável nas APIs 24/36 e no aparelho, com fontes ampliadas, temas, teclado, navegação e TalkBack integral. | Inspeções parciais anteriores não equivalem ao aceite integral. |

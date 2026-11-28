@@ -1,0 +1,32 @@
+# Sprint 3 — Bloco 3.3
+
+Regressão iniciada em 28/11/2026 a partir de `301d37a`. O commit `96c2d2d` corrige a concordância nos resumos de metas de água e passos e nos dias sem registros. O gerador é compartilhado pelo app, pela API e pelo PDF. [Planejamento da Sprint 3](Sprint-3)
+
+## Versão e evidências
+
+O APK release de QA é `com.vitalistrack.qa`, com minSdk 24, targetSdk 36 e quatro ABIs. Seu SHA-256 é `dfd1a1e62869faa55efa0a65d38515a8bd1b526da3074e110b7a154917013471`. As execuções usaram emuladores, contas sintéticas e PostgreSQL isolado. O APK e as evidências locais estão em `artifacts/sprint33-20261128/` no checkout do app.
+
+| Item | Estado | Resultado e evidência |
+| --- | --- | --- |
+| P01 — nascimento vazio | Aprovado no escopo testado | No API 24 a edição sem nascimento chegou ao servidor. Os testes de migração SQLite confirmaram a remoção do campo vazio na fila legada com preservação de IDs e das outras operações. |
+| P02 — API compilada | Aprovado | `/health` e `/ready` responderam com o processo direto e com a imagem Docker da versão atual. As seis migrações foram aplicadas nos bancos de QA. |
+| P03 — relatórios | Corrigido | Testes de zero, um e vários dias. O APK instalado sobre o 3.2 preservou a sessão e os dados usados no relatório. A tela e o texto extraído do PDF semanal no API 24 exibiram o singular de água e passos. |
+| Volume e concorrência | Aprovado para integridade | 1.000 operações concorrentes, incluindo 100 reenvios, com zero falhas e 900 registros únicos. A listagem e o filtro responderam com 1.000 atividades cadastradas. A suíte da API conferiu a paginação sem duplicatas. |
+| Lembretes e suspensão | Aprovado no escopo testado | O APK release entregou naturalmente as notificações de medicação e treino no API 24. O auxiliar confirmou entrega e reagendamento no API 36 com a permissão exata negada, em 62,7 s, e com ela autorizada. A falha histórica de 75 s não se repetiu. Na instrumentação do API 24 foram 7 casos aprovados e 3 ignorados por condições de DND. |
+| Sincronização espontânea | Aprovada no API 24 | Após encerrar o processo com uma operação pendente e reativar a rede, o WorkManager iniciou espontaneamente a sincronização. O registro de 500 mL chegou ao servidor, o de 611 mL ficou persistido no SQLite e a fila foi esvaziada. O JSON `sincronizacao-natural-api24.json` registra o ciclo concluído. |
+| RNF3 — 24 horas offline | Em execução no API 36 | T0 em 28/11/2026 às 14:08:58, horário de Brasília. O primeiro checkpoint confirmou criação, edição e exclusão offline, reinício do app, quatro operações preservadas na fila e a foto com o mesmo SHA-256. A API ainda continha somente o estado anterior à desconexão. |
+| RNF1 — abertura a frio | Medição diagnóstica | Dez aberturas da Home no API 24 com processo frio e cache do sistema preservado. Máximo de 1.727 ms até o marcador de tela utilizável. |
+| RNF2 — memória | Limite em aberto | Picos de 108.788 KiB no 3.2 e 109.367 KiB no 3.3, em um minuto de Home no mesmo API 24. Uma amostra atribuiu 49.436 KiB à categoria de código. Em um segundo API 24, R8 e redução de recursos reduziram o pico de 109.001 para 99.540 KiB (8,7%). O APK experimental ficou acima da meta de 50 MB. A versão de entrega e o ensaio de 24 horas usam o APK release validado. |
+| RNF8 — latência | 4G pendente | Em loopback, 20 chamadas por fluxo e máximo de 16,33 ms entre leitura, relatório e sincronização. Na carga de mil operações concorrentes, pico de 5.599 ms. Os dois ensaios medem condições distintas. |
+| Acessibilidade e aparelho físico | Aceite integral pendente | Navegação entre etapas do tutorial confirmada no API 24 com fonte a 130%. O teclado foi exercitado no login e na edição de perfil. O tema escuro e o destaque roxo foram conferidos na tela de configurações. TalkBack integral, 4G estável, sensores, permissões do aparelho e compartilhamento efetivo com app externo ficam para a rodada física. |
+| Regressão funcional integrada | Aprovada nos cenários executados | No APK de entrega foram revalidados água e relatório, isolamento da água em um perfil secundário, geração de QR de amizade e exportação de configurações. |
+
+## Acompanhamento do ensaio de 24 horas
+
+O aparelho é o emulador descartável API 36. O coletor registra modo avião, Wi-Fi, dados móveis, identidade de boot e tempo desde a inicialização. Os checkpoints de 6, 12 e 18 horas adicionam operações. A reconexão ocorre a partir de 29/11/2026 às 14:08:58, se a continuidade se mantiver. O verificador compara IDs, valores, fila e bytes da foto com o servidor e confere os marcadores de idempotência do PostgreSQL.
+
+Nos artefatos locais, `offline-24h/continuity.jsonl` registra a continuidade e `offline-24h/veredito.json` guarda o resultado do verificador. A execução permanece em andamento até existir um resultado final com essas verificações.
+
+## Verificações automatizadas
+
+Tipagem, lint e build passaram. As suítes passaram com 262 testes do app, 57 da API, 21 de contratos e oito testes unitários nativos. A cobertura de linhas foi de 88,83% no app e 90,13% na API. A instrumentação de lembretes foi executada separadamente nos emuladores.
