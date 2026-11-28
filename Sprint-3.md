@@ -1,6 +1,6 @@
 # Sprint 3 — Divisão em blocos
 
-Planejamento de 20/11/2026. Acompanhamento de 25/11/2026: **bloco 3.1 implementado localmente, com aceite integral pendente; blocos 3.2 e 3.3 planejados**.
+Planejamento de 20/11/2026. Em 25/11/2026, os blocos **3.1 e 3.2 estão implementados localmente**, com aceite integral pendente. O próximo bloco é o **3.3**, de correções e regressão integrada.
 
 A Sprint 3 fica organizada em dois blocos de implementação e um bloco de correção de erros e pendências das Sprints 1 e 2. As 22 histórias mantêm a prioridade baixa e os critérios de aceitação do [Backlog](Backlog). A quantidade de histórias por bloco não representa uma estimativa de esforço.
 
@@ -37,6 +37,8 @@ Ampliar os fluxos individuais sobre os registros, perfis e sincronização já e
 **Conclusão do bloco:** validar os critérios das 11 histórias, permissões concedidas/negadas, retomada dos lembretes após suspensão, isolamento entre contas/perfis, preservação offline dos registros e fotos, temas do sistema e acessibilidade das telas alteradas. Funcionalidades já presentes devem ser conferidas contra o backlog e completadas quando necessário.
 
 ## Bloco 3.2 — Receitas, social e personalização
+
+O [registro de implementação e validação do bloco 3.2](Sprint-3-Bloco-2) reúne as entregas, as regras de privacidade e os resultados de QA.
 
 Concluir as extensões de receitas e os recursos de interação entre usuários. Integrar conquistas aos registros existentes e finalizar a portabilidade das configurações e a orientação de uso.
 
