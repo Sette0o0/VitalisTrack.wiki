@@ -18,8 +18,25 @@ O APK release de QA é `com.vitalistrack.qa`, com minSdk 24, targetSdk 36 e quat
 | RNF1 — abertura a frio | Medição diagnóstica | Dez aberturas da Home no API 24 com processo frio e cache do sistema preservado. Máximo de 1.727 ms até o marcador de tela utilizável. |
 | RNF2 — memória | Limite em aberto | Picos de 108.788 KiB no 3.2 e 109.367 KiB no 3.3, em um minuto de Home no mesmo API 24. Uma amostra atribuiu 49.436 KiB à categoria de código. Em um segundo API 24, R8 e redução de recursos reduziram o pico de 109.001 para 99.540 KiB (8,7%). O APK experimental ficou acima da meta de 50 MB. A versão de entrega e o ensaio de 24 horas usam o APK release validado. |
 | RNF8 — latência | 4G pendente | Em loopback, 20 chamadas por fluxo e máximo de 16,33 ms entre leitura, relatório e sincronização. Na carga de mil operações concorrentes, pico de 5.599 ms. Os dois ensaios medem condições distintas. |
-| Acessibilidade e aparelho físico | Aceite integral pendente | Navegação entre etapas do tutorial confirmada no API 24 com fonte a 130%. O teclado foi exercitado no login e na edição de perfil. O tema escuro e o destaque roxo foram conferidos na tela de configurações. TalkBack integral, 4G estável, sensores, permissões do aparelho e compartilhamento efetivo com app externo ficam para a rodada física. |
+| Acessibilidade e aparelho físico | Validação parcial | Navegação entre etapas do tutorial com fonte a 130% confirmada no API 24 e no POCO com API 34. O teclado foi exercitado no login e na edição de perfil. O tema escuro e o destaque roxo foram conferidos na tela de configurações. |
 | Regressão funcional integrada | Aprovada nos cenários executados | No APK de entrega foram revalidados água e relatório, isolamento da água em um perfil secundário, geração de QR de amizade e exportação de configurações. |
+
+## Validação no POCO X5 5G
+
+Em 28/11/2026, o APK release de QA `com.vitalistrack.qa` foi instalado no Android 14 (API 34). SHA-256 do APK: `f2f3776f1a90c9deb53c628c4dcbb51e3b799dc22fa119d8da0083d5cc8f2b38`. O aparelho usou a API de QA por USB e um banco separado do ensaio de 24 horas.
+
+| Caso | Resultado observado |
+| --- | --- |
+| Login e perfil | A sessão persistiu após reiniciar. A edição do perfil sem data de nascimento chegou ao servidor (P01). |
+| Relatório semanal | A tela e o PDF gerado no aparelho exibiram o singular correto para um dia abaixo da meta de água e de passos (P03). |
+| Fila offline e isolamento | O registro de 1.000 mL persistiu após reiniciar sem a ponte de QA e chegou uma vez ao servidor na reconexão. Um segundo perfil sincronizou 500 mL e os registros do primeiro foram preservados. |
+| Biometria | A digital ativou a proteção. Um novo processo solicitou outra autenticação, cuja conclusão ficou pendente neste ensaio. |
+| QR de amizade | O app gerou o QR e abriu a câmera com permissão de uso único. A câmera física não decodificou o QR de teste na janela observada. |
+| Configurações e lembretes | O app exportou o JSON de configurações. O tutorial funcionou com fonte a 130%. A suspensão de uma hora e a retomada manual foram conferidas. |
+| RNF1 — abertura a frio | Em dez amostras por tela, os máximos foram 4.739 ms no login e 5.351 ms na Home. Duas amostras por tela ultrapassaram 3.000 ms. |
+| RNF2 — memória | Pico de 193.036 KiB de PSS em 60,15 s de uso na Home. |
+
+O aceite físico ainda depende de caminhada para verificar GPS e passos, acessórios BLE compatíveis, ciclo de notificações e modo foco, sincronização espontânea após fechar o app, rede 4G estável, roteiro integral com TalkBack e envio de uma conquista a um app externo. As medições, o PDF e o log dos cenários no aparelho estão em `artifacts/sprint33-celular-20261128/` no checkout do app.
 
 ## Acompanhamento do ensaio de 24 horas
 
