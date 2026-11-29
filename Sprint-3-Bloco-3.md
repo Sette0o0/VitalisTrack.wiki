@@ -14,7 +14,7 @@ O APK release de QA é `com.vitalistrack.qa`, com minSdk 24, targetSdk 36 e quat
 | Volume e concorrência | Aprovado para integridade | 1.000 operações concorrentes, incluindo 100 reenvios, com zero falhas e 900 registros únicos. A listagem e o filtro responderam com 1.000 atividades cadastradas. A suíte da API conferiu a paginação sem duplicatas. |
 | Lembretes e suspensão | Aprovado no escopo testado | O APK release entregou naturalmente as notificações de medicação e treino no API 24. O auxiliar confirmou entrega e reagendamento no API 36 com a permissão exata negada, em 62,7 s, e com ela autorizada. A falha histórica de 75 s não se repetiu. Na instrumentação do API 24 foram 7 casos aprovados e 3 ignorados por condições de DND. |
 | Sincronização espontânea | Aprovada no API 24 | Após encerrar o processo com uma operação pendente e reativar a rede, o WorkManager iniciou espontaneamente a sincronização. O registro de 500 mL chegou ao servidor, o de 611 mL ficou persistido no SQLite e a fila foi esvaziada. O JSON `sincronizacao-natural-api24.json` registra o ciclo concluído. |
-| RNF3 — 24 horas offline | Em execução no API 36 | T0 em 28/11/2026 às 14:08:58, horário de Brasília. O primeiro checkpoint confirmou criação, edição e exclusão offline, reinício do app, quatro operações preservadas na fila e a foto com o mesmo SHA-256. A API ainda continha somente o estado anterior à desconexão. |
+| RNF3 — 24 horas offline | Inconclusivo no API 36 | O ensaio chegou ao checkpoint de 18 horas com sete operações na fila e a foto preservada. A coleta perdeu continuidade antes da verificação de 24 horas. |
 | RNF1 — abertura a frio | Medição diagnóstica | Dez aberturas da Home no API 24 com processo frio e cache do sistema preservado. Máximo de 1.727 ms até o marcador de tela utilizável. |
 | RNF2 — memória | Limite em aberto | Picos de 108.788 KiB no 3.2 e 109.367 KiB no 3.3, em um minuto de Home no mesmo API 24. Uma amostra atribuiu 49.436 KiB à categoria de código. Em um segundo API 24, R8 e redução de recursos reduziram o pico de 109.001 para 99.540 KiB (8,7%). O APK experimental ficou acima da meta de 50 MB. A versão de entrega e o ensaio de 24 horas usam o APK release validado. |
 | RNF8 — latência | 4G pendente | Em loopback, 20 chamadas por fluxo e máximo de 16,33 ms entre leitura, relatório e sincronização. Na carga de mil operações concorrentes, pico de 5.599 ms. Os dois ensaios medem condições distintas. |
@@ -38,11 +38,13 @@ Em 28/11/2026, o APK release de QA `com.vitalistrack.qa` foi instalado no Androi
 
 O aceite físico ainda depende de caminhada para verificar GPS e passos, acessórios BLE compatíveis, ciclo de notificações e modo foco, sincronização espontânea após fechar o app, rede 4G estável, roteiro integral com TalkBack e envio de uma conquista a um app externo. As medições, o PDF e o log dos cenários no aparelho estão em `artifacts/sprint33-celular-20261128/` no checkout do app.
 
-## Acompanhamento do ensaio de 24 horas
+## Resultado do ensaio de 24 horas
 
-O aparelho é o emulador descartável API 36. O coletor registra modo avião, Wi-Fi, dados móveis, identidade de boot e tempo desde a inicialização. Os checkpoints de 6, 12 e 18 horas adicionam operações. A reconexão ocorre a partir de 29/11/2026 às 14:08:58, se a continuidade se mantiver. O verificador compara IDs, valores, fila e bytes da foto com o servidor e confere os marcadores de idempotência do PostgreSQL.
+O ensaio começou no emulador API 36 às 14h08min58s de 28/11/2026, horário de Brasília. O primeiro checkpoint confirmou criação, edição e exclusão offline, reinício do app, quatro operações preservadas na fila e a foto com o mesmo SHA-256. A API ainda continha somente o estado anterior à desconexão. Os checkpoints de 6, 12 e 18 horas registraram operações adicionais.
 
-Nos artefatos locais, `offline-24h/continuity.jsonl` registra a continuidade e `offline-24h/veredito.json` guarda o resultado do verificador. A execução permanece em andamento até existir um resultado final com essas verificações.
+Em 29/11/2026, houve uma lacuna de aproximadamente 3h55 entre as amostras das 11h25 e 15h20. O verificador encerrou o ensaio como inconclusivo ao detectar a perda de continuidade. A comparação final após a reconexão não foi executada e o aceite do RNF3 segue pendente.
+
+O histórico de amostras e o resultado estão em `offline-24h/continuity.jsonl` e `offline-24h/veredito.json`, dentro de `artifacts/sprint33-20261128/` no checkout do app.
 
 ## Verificações automatizadas
 
